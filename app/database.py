@@ -5,9 +5,19 @@ from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 from .config import settings
 
-# Async engine for SQLite
+# Clean DATABASE_URL for asyncpg compatibility
+# asyncpg doesn't support 'sslmode' or 'channel_binding' parameters
+database_url = settings.DATABASE_URL
+if "postgresql+asyncpg://" in database_url:
+    # Remove unsupported parameters for asyncpg
+    database_url = database_url.replace("sslmode=require", "ssl=require")
+    database_url = database_url.replace("&channel_binding=require", "")
+    database_url = database_url.replace("?channel_binding=require&", "?")
+    database_url = database_url.replace("?channel_binding=require", "")
+
+# Async engine
 engine = create_async_engine(
-    settings.DATABASE_URL,
+    database_url,
     echo=settings.DEBUG,
     future=True,
 )
