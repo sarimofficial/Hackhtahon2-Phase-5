@@ -43,6 +43,23 @@ app.include_router(tasks.router)
 app.include_router(chat.router)
 
 
+@app.get("/")
+async def root():
+    """Root endpoint."""
+    return {
+        "message": "Todo AI Chatbot API",
+        "version": "2.0.0",
+        "status": "running",
+        "endpoints": {
+            "health": "/health",
+            "docs": "/docs",
+            "redoc": "/redoc",
+            "tasks": "/api/tasks",
+            "chat": "/api/chat"
+        }
+    }
+
+
 @app.get("/health")
 async def health_check():
     """Health check endpoint."""
