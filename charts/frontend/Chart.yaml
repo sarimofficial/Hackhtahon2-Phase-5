@@ -1,0 +1,16 @@
+apiVersion: v2
+name: todo-frontend
+description: Helm chart for Todo Chatbot Frontend (Next.js)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - todo
+  - chatbot
+  - frontend
+  - nextjs
+maintainers:
+  - name: Phase IV Team
+home: https://github.com/your-org/todo-chatbot
+sources:
+  - https://github.com/your-org/todo-chatbot

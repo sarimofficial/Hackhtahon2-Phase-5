@@ -1,0 +1,17 @@
+apiVersion: v2
+name: todo-backend
+description: Helm chart for Todo Chatbot Backend (FastAPI)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - todo
+  - chatbot
+  - backend
+  - fastapi
+  - python
+maintainers:
+  - name: Phase IV Team
+home: https://github.com/your-org/todo-chatbot
+sources:
+  - https://github.com/your-org/todo-chatbot
