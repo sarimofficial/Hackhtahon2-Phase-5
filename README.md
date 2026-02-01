@@ -1,3 +1,12 @@
+---
+title: Todo Phase IIl Todo AI Chatbot Hackathon
+emoji: 🤖
+colorFrom: green
+colorTo: gray
+sdk: docker
+pinned: false
+---
+
 # The Evolution of Todo - Full-Stack Application with AI Chatbot
 
 A modern full-stack todo application with conversational AI capabilities, built with Next.js, FastAPI, and Cohere AI.
