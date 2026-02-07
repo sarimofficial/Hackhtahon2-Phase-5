@@ -4,6 +4,7 @@ from typing import Dict, Any
 from sqlalchemy.ext.asyncio import AsyncSession
 from ..services import task_service
 from ..schemas.task import TaskCreate, TaskUpdate
+from ...src.events.publisher import publish_task_event
 
 
 async def add_task(params: Dict[str, Any], session: AsyncSession) -> Dict[str, Any]:
@@ -27,6 +28,21 @@ async def add_task(params: Dict[str, Any], session: AsyncSession) -> Dict[str, A
         # Create task using existing service
         task_data = TaskCreate(title=title, description=None)
         task = await task_service.create_task(session, user_id, task_data)
+
+        # Publish "created" event (non-blocking)
+        await publish_task_event(
+            event_type="created",
+            task_id=task.id,
+            user_id=user_id,
+            task_data={
+                "id": task.id,
+                "title": task.title,
+                "description": task.description,
+                "completed": task.completed,
+                "created_at": task.created_at.isoformat(),
+                "updated_at": task.updated_at.isoformat()
+            }
+        )
 
         return {
             "status": "success",
@@ -109,6 +125,21 @@ async def complete_task(params: Dict[str, Any], session: AsyncSession) -> Dict[s
         if not task.completed:
             task = await task_service.toggle_complete(session, user_id, task_id_int)
 
+        # Publish "completed" event (non-blocking)
+        await publish_task_event(
+            event_type="completed",
+            task_id=task.id,
+            user_id=user_id,
+            task_data={
+                "id": task.id,
+                "title": task.title,
+                "description": task.description,
+                "completed": task.completed,
+                "created_at": task.created_at.isoformat(),
+                "updated_at": task.updated_at.isoformat()
+            }
+        )
+
         return {
             "status": "success",
             "message": "Task marked as complete"
@@ -159,6 +190,21 @@ async def update_task(params: Dict[str, Any], session: AsyncSession) -> Dict[str
                 "message": "Task not found"
             }
 
+        # Publish "updated" event (non-blocking)
+        await publish_task_event(
+            event_type="updated",
+            task_id=task.id,
+            user_id=user_id,
+            task_data={
+                "id": task.id,
+                "title": task.title,
+                "description": task.description,
+                "completed": task.completed,
+                "created_at": task.created_at.isoformat(),
+                "updated_at": task.updated_at.isoformat()
+            }
+        )
+
         return {
             "status": "success",
             "message": "Task updated"
@@ -186,6 +232,24 @@ async def delete_task(params: Dict[str, Any], session: AsyncSession) -> Dict[str
                 "message": f"Invalid task ID: {task_id}"
             }
 
+        # Get task before deletion to capture data for event
+        task = await task_service.get_task(session, user_id, task_id_int)
+        if not task:
+            return {
+                "status": "error",
+                "message": "Task not found"
+            }
+
+        # Capture task data before deletion
+        task_data_snapshot = {
+            "id": task.id,
+            "title": task.title,
+            "description": task.description,
+            "completed": task.completed,
+            "created_at": task.created_at.isoformat(),
+            "updated_at": task.updated_at.isoformat()
+        }
+
         # Delete task
         deleted = await task_service.delete_task(session, user_id, task_id_int)
 
@@ -194,6 +258,14 @@ async def delete_task(params: Dict[str, Any], session: AsyncSession) -> Dict[str
                 "status": "error",
                 "message": "Task not found"
             }
+
+        # Publish "deleted" event (non-blocking)
+        await publish_task_event(
+            event_type="deleted",
+            task_id=task_id_int,
+            user_id=user_id,
+            task_data=task_data_snapshot
+        )
 
         return {
             "status": "success",
