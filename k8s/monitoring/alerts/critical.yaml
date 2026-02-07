@@ -1,0 +1,75 @@
+groups:
+  - name: critical_alerts
+    interval: 30s
+    rules:
+      # Service Down Alert
+      - alert: ServiceDown
+        expr: service_up == 0
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Service {{ $labels.service }} is down"
+          description: "Service {{ $labels.service }} instance {{ $labels.instance }} has been down for 2 minutes. Immediate action required."
+          runbook_url: "https://docs.example.com/runbooks/service-down"
+          dashboard_url: "https://grafana.example.com/d/overview"
+
+      # High Error Rate Alert
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status=~"5.."}[5m])) by (service)
+            /
+            sum(rate(http_requests_total[5m])) by (service)
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "High error rate on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} has error rate above 5% for 5 minutes. Current rate: {{ $value | humanizePercentage }}"
+          runbook_url: "https://docs.example.com/runbooks/high-error-rate"
+          dashboard_url: "https://grafana.example.com/d/{{ $labels.service }}"
+
+      # High Latency Alert
+      - alert: HighLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (service, le)
+          ) > 2
+        for: 5m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "High latency on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} has p95 latency above 2 seconds for 5 minutes. Current p95: {{ $value | humanizeDuration }}"
+          runbook_url: "https://docs.example.com/runbooks/high-latency"
+          dashboard_url: "https://grafana.example.com/d/{{ $labels.service }}"
+
+      # Dead Letter Queue Growing Alert
+      - alert: DeadLetterQueueGrowing
+        expr: dlq_messages_total > 10
+        for: 5m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Dead letter queue growing on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} has {{ $value }} messages in dead letter queue for topic {{ $labels.topic }}. Events are failing to process."
+          runbook_url: "https://docs.example.com/runbooks/dlq-growing"
+          dashboard_url: "https://grafana.example.com/d/event-processing"
+
+      # No Metrics Received Alert
+      - alert: NoMetricsReceived
+        expr: up{job="kubernetes-pods"} == 0
+        for: 5m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "No metrics received from {{ $labels.service }}"
+          description: "Prometheus has not received metrics from {{ $labels.service }} instance {{ $labels.instance }} for 5 minutes. Service may be down or metrics endpoint unreachable."
+          runbook_url: "https://docs.example.com/runbooks/no-metrics"

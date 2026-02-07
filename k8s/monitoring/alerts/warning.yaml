@@ -1,0 +1,101 @@
+groups:
+  - name: warning_alerts
+    interval: 1m
+    rules:
+      # High CPU Usage Alert
+      - alert: HighCPUUsage
+        expr: |
+          (
+            rate(process_cpu_seconds_total[5m])
+          ) > 0.8
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High CPU usage on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} instance {{ $labels.instance }} has CPU usage above 80% for 10 minutes. Current usage: {{ $value | humanizePercentage }}"
+          runbook_url: "https://docs.example.com/runbooks/high-cpu"
+          dashboard_url: "https://grafana.example.com/d/{{ $labels.service }}"
+
+      # High Memory Usage Alert
+      - alert: HighMemoryUsage
+        expr: |
+          process_resident_memory_bytes > 800000000
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High memory usage on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} instance {{ $labels.instance }} has memory usage above 800MB for 10 minutes. Current usage: {{ $value | humanize1024 }}B"
+          runbook_url: "https://docs.example.com/runbooks/high-memory"
+          dashboard_url: "https://grafana.example.com/d/{{ $labels.service }}"
+
+      # Slow Event Processing Alert
+      - alert: SlowEventProcessing
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(event_processing_duration_seconds_bucket[5m])) by (service, topic, le)
+          ) > 5
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Slow event processing on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} has event processing p95 latency above 5 seconds for topic {{ $labels.topic }}. Current p95: {{ $value | humanizeDuration }}"
+          runbook_url: "https://docs.example.com/runbooks/slow-event-processing"
+          dashboard_url: "https://grafana.example.com/d/event-processing"
+
+      # Low Idempotency Cache Hit Rate Alert
+      - alert: LowIdempotencyCacheHitRate
+        expr: |
+          (
+            rate(idempotency_cache_hits_total[5m])
+            /
+            rate(events_processed_total[5m])
+          ) < 0.5
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Low idempotency cache hit rate on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} has idempotency cache hit rate below 50% for 15 minutes. This may indicate duplicate events or cache issues. Current rate: {{ $value | humanizePercentage }}"
+          runbook_url: "https://docs.example.com/runbooks/low-cache-hit-rate"
+          dashboard_url: "https://grafana.example.com/d/event-processing"
+
+      # Elevated Error Rate Alert (below critical threshold)
+      - alert: ElevatedErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status=~"5.."}[5m])) by (service)
+            /
+            sum(rate(http_requests_total[5m])) by (service)
+          ) > 0.01
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Elevated error rate on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} has error rate above 1% for 10 minutes. Current rate: {{ $value | humanizePercentage }}. Monitor closely."
+          runbook_url: "https://docs.example.com/runbooks/elevated-error-rate"
+          dashboard_url: "https://grafana.example.com/d/{{ $labels.service }}"
+
+      # Increased Latency Alert (below critical threshold)
+      - alert: IncreasedLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (service, le)
+          ) > 1
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Increased latency on {{ $labels.service }}"
+          description: "Service {{ $labels.service }} has p95 latency above 1 second for 10 minutes. Current p95: {{ $value | humanizeDuration }}. Monitor closely."
+          runbook_url: "https://docs.example.com/runbooks/increased-latency"
+          dashboard_url: "https://grafana.example.com/d/{{ $labels.service }}"

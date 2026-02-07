@@ -3,18 +3,32 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from prometheus_client import make_asgi_app
 from .config import settings
 from .database import init_db
 from .routers import tasks, chat, auth, cron
+from .middleware.correlation import CorrelationIdMiddleware
+from .middleware.metrics import MetricsMiddleware
+from .metrics import service_up, SERVICE_NAME, INSTANCE_ID
+from .logging_config import logger
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan events."""
     # Startup
+    logger.info("Starting backend service", service=SERVICE_NAME, instance=INSTANCE_ID)
     await init_db()
+
+    # Set service as up
+    service_up.labels(service=SERVICE_NAME, instance=INSTANCE_ID).set(1)
+    logger.info("Service is up and ready", service=SERVICE_NAME, instance=INSTANCE_ID)
+
     yield
+
     # Shutdown
+    logger.info("Shutting down backend service", service=SERVICE_NAME, instance=INSTANCE_ID)
+    service_up.labels(service=SERVICE_NAME, instance=INSTANCE_ID).set(0)
 
 
 app = FastAPI(
@@ -36,6 +50,14 @@ app.add_middleware(
     expose_headers=["*"],
     max_age=600,
 )
+
+# Add monitoring middleware (order matters: correlation ID first, then metrics)
+app.add_middleware(CorrelationIdMiddleware)
+app.add_middleware(MetricsMiddleware)
+
+# Mount Prometheus metrics endpoint
+metrics_app = make_asgi_app()
+app.mount("/metrics", metrics_app)
 
 
 # Include routers
