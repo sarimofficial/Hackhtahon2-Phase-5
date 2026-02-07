@@ -1,0 +1,13 @@
+apiVersion: v2
+name: ingress
+description: Ingress configuration with TLS for Todo application
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - ingress
+  - tls
+  - nginx
+maintainers:
+  - name: Todo Team
+home: https://github.com/todo/ingress

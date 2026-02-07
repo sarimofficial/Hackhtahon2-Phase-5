@@ -1,0 +1,100 @@
+# Default values for frontend chart
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 2
+
+image:
+  repository: registry.digitalocean.com/todo/frontend
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: false
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext: {}
+
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 3000
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+# Dapr configuration
+dapr:
+  enabled: true
+  appId: frontend-service
+  appPort: 3000
+  logLevel: info
+  config: ""
+  enableProfiling: false
+  enableMetrics: true
+  metricsPort: 9090
+
+# Health check configuration
+healthCheck:
+  path: /api/health
+  port: 3000
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 5
+  successThreshold: 1
+  failureThreshold: 3
+
+# Startup probe configuration
+startupProbe:
+  enabled: true
+  path: /api/health
+  port: 3000
+  initialDelaySeconds: 0
+  periodSeconds: 5
+  timeoutSeconds: 5
+  successThreshold: 1
+  failureThreshold: 30
+
+# Environment variables
+env:
+  - name: NODE_ENV
+    value: production
+  - name: NEXT_TELEMETRY_DISABLED
+    value: "1"
+
+# Secret references
+secrets:
+  - name: BETTER_AUTH_SECRET
+    secretName: frontend-secrets
+    secretKey: BETTER_AUTH_SECRET
+  - name: BETTER_AUTH_URL
+    secretName: frontend-secrets
+    secretKey: BETTER_AUTH_URL
+  - name: NEXT_PUBLIC_API_URL
+    secretName: frontend-secrets
+    secretKey: NEXT_PUBLIC_API_URL
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

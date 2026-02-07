@@ -1,0 +1,16 @@
+apiVersion: v2
+name: recurring-service
+description: Event consumer for recurring task management
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - fastapi
+  - dapr
+  - event-consumer
+  - recurring-tasks
+maintainers:
+  - name: Todo Team
+home: https://github.com/todo/recurring-service
+sources:
+  - https://github.com/todo/recurring-service

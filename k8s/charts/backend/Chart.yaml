@@ -1,0 +1,16 @@
+apiVersion: v2
+name: backend
+description: FastAPI backend with MCP tools and event publishing
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - fastapi
+  - mcp
+  - dapr
+  - event-driven
+maintainers:
+  - name: Todo Team
+home: https://github.com/todo/backend
+sources:
+  - https://github.com/todo/backend

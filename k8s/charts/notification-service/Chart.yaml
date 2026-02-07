@@ -1,0 +1,16 @@
+apiVersion: v2
+name: notification-service
+description: Event consumer for task notifications
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - fastapi
+  - dapr
+  - event-consumer
+  - notifications
+maintainers:
+  - name: Todo Team
+home: https://github.com/todo/notification-service
+sources:
+  - https://github.com/todo/notification-service
