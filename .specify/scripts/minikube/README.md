@@ -42,7 +42,37 @@ curl -fsSL https://raw.githubusercontent.com/dapr/cli/master/install/install.sh 
 
 ## Quick Start
 
-### 1. Setup Minikube
+### 1. Setup Minikube and Monitoring Infrastructure
+
+#### Option A: Full Setup (Minikube + Monitoring)
+
+**Windows**:
+```powershell
+.\setup-minikube.ps1
+.\deploy-monitoring.ps1
+```
+
+**Linux/macOS**:
+```bash
+chmod +x *.sh
+./setup-minikube.sh
+./deploy-monitoring.sh
+```
+
+This will:
+- Start Minikube cluster (4 CPUs, 8GB RAM)
+- Enable ingress addon
+- Install Dapr control plane
+- Create `todo` namespace
+- Deploy Prometheus, Grafana, Loki, AlertManager
+- Configure alert rules
+- Verify monitoring infrastructure
+
+**Time**: ~10-15 minutes
+
+#### Option B: Minikube Only (Deploy Monitoring Later)
+
+### 1a. Setup Minikube
 
 **Windows**:
 ```powershell
@@ -107,6 +137,67 @@ This will:
 - Frontend UI: http://localhost:3000
 
 ## Scripts Reference
+
+### deploy-monitoring.sh / deploy-monitoring.ps1
+
+**Purpose**: Deploy monitoring infrastructure (Prometheus, Grafana, Loki, AlertManager)
+
+**Usage**:
+```bash
+./deploy-monitoring.sh    # Linux/macOS
+.\deploy-monitoring.ps1   # Windows
+```
+
+**What it does**:
+1. Checks prerequisites (kubectl, helm, Kubernetes cluster)
+2. Creates monitoring namespace
+3. Adds Helm repositories (prometheus-community, grafana)
+4. Deploys Prometheus with 30-day retention and persistent storage
+5. Deploys Grafana with Prometheus and Loki data sources
+6. Deploys Loki for log aggregation
+7. Configures alert rules from k8s/monitoring/alerts/
+8. Waits for all pods to be ready
+9. Displays access instructions
+
+**Time**: ~5-10 minutes
+
+**Requirements**:
+- Minikube cluster running
+- Helm v4.1.0+
+- At least 4GB RAM available for monitoring stack
+
+**Access URLs** (after port-forwarding):
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000 (admin/admin)
+- AlertManager: http://localhost:9093
+
+### verify-monitoring.sh / verify-monitoring.ps1
+
+**Purpose**: Verify monitoring infrastructure deployment and health
+
+**Usage**:
+```bash
+./verify-monitoring.sh    # Linux/macOS
+.\verify-monitoring.ps1   # Windows
+```
+
+**What it does**:
+1. Checks monitoring namespace exists
+2. Verifies Prometheus pods are running
+3. Verifies Grafana pod is running
+4. Verifies Loki pod is running
+5. Checks Prometheus and Grafana services are accessible
+6. Checks if todo namespace and services are deployed
+7. Verifies pods have Prometheus scrape annotations
+8. Checks alert rules ConfigMap exists
+9. Verifies persistent volumes are bound
+10. Displays test summary and next steps
+
+**Time**: ~30 seconds
+
+**Exit Codes**:
+- 0: All tests passed
+- 1: Some tests failed
 
 ### setup-minikube.sh / setup-minikube.ps1
 
