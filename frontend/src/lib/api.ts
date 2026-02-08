@@ -42,7 +42,7 @@ async function fetchWithAuth<T>(
 export const api = {
     tasks: {
         list: (userId: string) => fetchWithAuth<any[]>(`/api/tasks/${userId}`),
-        create: (userId: string, data: { title: string; description?: string }) =>
+        create: (userId: string, data: any) =>
             fetchWithAuth<any>(`/api/tasks/${userId}`, {
                 method: 'POST',
                 body: JSON.stringify(data),
@@ -51,7 +51,7 @@ export const api = {
             fetchWithAuth<any>(`/api/tasks/${userId}/${taskId}/complete`, {
                 method: 'PATCH',
             }),
-        update: (userId: string, taskId: number, data: { title: string; description?: string }) =>
+        update: (userId: string, taskId: number, data: any) =>
             fetchWithAuth<any>(`/api/tasks/${userId}/${taskId}`, {
                 method: 'PUT',
                 body: JSON.stringify(data),

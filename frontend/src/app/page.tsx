@@ -114,41 +114,97 @@ export default function HomePage() {
       </main>
 
       {/* Features Section */}
-      <section id="features" className="py-20 bg-gray-50 dark:bg-slate-900/50">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-16 underline decoration-indigo-500 decoration-4 underline-offset-8">
-            Why Choose TodoAI?
-          </h2>
+      <section id="features" className="py-24 bg-gray-50/50 dark:bg-slate-900/40 relative">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.05),transparent_50%)]"></div>
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-4">
+              Powerful Features for <span className="text-indigo-600">Power Users</span>
+            </h2>
+            <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto text-lg">
+              From basic task tracking to AI-driven workflow automation, we have everything you need to stay on top of your game.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-3xl bg-white dark:bg-slate-800 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
-              <div className="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/30 rounded-2xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-2xl mb-6 mx-auto">
-                💬
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Intermediate Features */}
+            <div className="group p-8 rounded-[2.5rem] bg-white dark:bg-slate-800 border border-gray-100 dark:border-gray-700 hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-500 hover:-translate-y-2">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center text-white text-3xl mb-8 group-hover:rotate-12 transition-transform">
+                🏷️
               </div>
-              <h3 className="text-xl font-bold mb-4">Natural Language</h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                Just say "Add a meeting at 3 PM tomorrow" and our AI handles the rest. No complex forms.
+              <h3 className="text-2xl font-bold mb-4 dark:text-white">Smart Organization</h3>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                Master your list with <strong>Priorities</strong> and <strong>Custom Tags</strong>. Categorize work, personal, and urgent tasks with ease.
               </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-full">PRIORITY</span>
+                <span className="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-bold rounded-full">TAGS</span>
+              </div>
             </div>
 
-            <div className="p-8 rounded-3xl bg-white dark:bg-slate-800 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
-              <div className="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center text-purple-600 dark:text-purple-400 text-2xl mb-6 mx-auto">
+            <div className="group p-8 rounded-[2.5rem] bg-white dark:bg-slate-800 border border-gray-100 dark:border-gray-700 hover:border-purple-500/50 hover:shadow-2xl hover:shadow-purple-500/10 transition-all duration-500 hover:-translate-y-2">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center text-white text-3xl mb-8 group-hover:rotate-12 transition-transform">
+                🔍
+              </div>
+              <h3 className="text-2xl font-bold mb-4 dark:text-white">Powerful Management</h3>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                Find exactly what you need. Advanced <strong>Search, Filter, and Sort</strong> options let you slice and dice your tasks any way you like.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="px-3 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 text-xs font-bold rounded-full">FILTER</span>
+                <span className="px-3 py-1 bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 text-xs font-bold rounded-full">SORT</span>
+              </div>
+            </div>
+
+            {/* Advanced Features */}
+            <div className="group p-8 rounded-[2.5rem] bg-indigo-600 shadow-xl shadow-indigo-500/20 hover:shadow-2xl hover:shadow-indigo-500/40 transition-all duration-500 hover:-translate-y-2 lg:scale-105">
+              <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-white text-3xl mb-8 group-hover:rotate-12 transition-transform">
+                🔄
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Recurring Tasks</h3>
+              <p className="text-indigo-100 leading-relaxed mb-6">
+                Build habits that stick. Set up <strong>Daily, Weekly, or Monthly</strong> tasks and let the system handle the rest automatically.
+              </p>
+              <div className="bg-white/10 p-4 rounded-2xl border border-white/20">
+                <p className="text-white text-sm font-bold italic">"AI, make this meeting recur every Tuesday at 3 PM"</p>
+              </div>
+            </div>
+
+            <div className="group p-8 rounded-[2.5rem] bg-white dark:bg-slate-800 border border-gray-100 dark:border-gray-700 hover:border-orange-500/50 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-500 hover:-translate-y-2">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center text-white text-3xl mb-8 group-hover:rotate-12 transition-transform">
+                ⏰
+              </div>
+              <h3 className="text-2xl font-bold mb-4 dark:text-white">Dates & Reminders</h3>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                Never miss a beat. Automated <strong>Reminders</strong> and <strong>Due Date</strong> notifications keep you proactive and on schedule.
+              </p>
+              <div className="flex items-center gap-2 text-red-500 font-bold text-sm">
+                <span className="animate-pulse">●</span> LIVE NOTIFICATIONS
+              </div>
+            </div>
+
+            <div className="group p-8 rounded-[2.5rem] bg-white dark:bg-slate-800 border border-gray-100 dark:border-gray-700 hover:border-green-500/50 hover:shadow-2xl hover:shadow-green-500/10 transition-all duration-500 hover:-translate-y-2">
+              <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-600 rounded-2xl flex items-center justify-center text-white text-3xl mb-8 group-hover:rotate-12 transition-transform">
                 🤖
               </div>
-              <h3 className="text-xl font-bold mb-4">AI Execution</h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                AI can delete, complete, and update your tasks. It's like having a personal secretary.
+              <h3 className="text-2xl font-bold mb-4 dark:text-white">AI Assistant</h3>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                The core of TodoAI. Ask the <strong>AI Assistant</strong> to create, update, or summarize your tasks using natural language.
               </p>
+              <span className="text-emerald-500 font-bold text-sm uppercase tracking-widest">Powered by GPT-4</span>
             </div>
 
-            <div className="p-8 rounded-3xl bg-white dark:bg-slate-800 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
-              <div className="w-14 h-14 bg-pink-100 dark:bg-pink-900/30 rounded-2xl flex items-center justify-center text-pink-600 dark:text-pink-400 text-2xl mb-6 mx-auto">
-                ⚡
+            <div className="group p-8 rounded-[2.5rem] bg-white dark:bg-slate-800 border border-gray-100 dark:border-gray-700 hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-500 hover:-translate-y-2">
+              <div className="w-16 h-16 bg-gradient-to-br from-gray-700 to-black rounded-2xl flex items-center justify-center text-white text-3xl mb-8 group-hover:rotate-12 transition-transform">
+                📱
               </div>
-              <h3 className="text-xl font-bold mb-4">Real-time Sync</h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                Everything updates instantly. Your AI changes appear on the dashboard without refreshing.
+              <h3 className="text-2xl font-bold mb-4 dark:text-white">Cross Platform</h3>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                Your tasks, everywhere. Synchronized in real-time across your dashboard, mobile, and browser with zero lag.
               </p>
+              <div className="flex gap-4 grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all">
+                <span>🍎</span> <span>🤖</span> <span>🌐</span>
+              </div>
             </div>
           </div>
         </div>

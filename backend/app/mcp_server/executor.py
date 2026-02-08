@@ -1,6 +1,6 @@
 """Tool executor with Pydantic validation for MCP tools."""
 
-from typing import Dict, Any
+from typing import Dict, Any, Optional, List
 from pydantic import BaseModel, Field, validator
 from sqlalchemy.ext.asyncio import AsyncSession
 from . import tools
@@ -10,39 +10,31 @@ from . import tools
 
 class AddTaskParams(BaseModel):
     """Parameters for add_task tool."""
-    title: str = Field(..., min_length=1, max_length=500, description="Task title")
+    title: str = Field(..., min_length=1, max_length=200)
     user_id: str = Field(..., description="User ID from JWT")
-
-    @validator('title')
-    def validate_title(cls, v):
-        if not v.strip():
-            raise ValueError("Title cannot be empty or whitespace")
-        return v.strip()
+    description: Optional[str] = None
+    priority: Optional[str] = "medium"
+    tags: Optional[list] = None
+    due_at: Optional[str] = None
 
 
 class ListTasksParams(BaseModel):
     """Parameters for list_tasks tool."""
     user_id: str = Field(..., description="User ID from JWT")
-    status: str = Field(default="all", pattern="^(pending|completed|all)$")
-
-
-class CompleteTaskParams(BaseModel):
-    """Parameters for complete_task tool."""
-    task_id: str = Field(..., description="Task ID")
-    user_id: str = Field(..., description="User ID from JWT")
+    status: str = Field(default="all")
+    priority: Optional[str] = None
 
 
 class UpdateTaskParams(BaseModel):
     """Parameters for update_task tool."""
     task_id: str = Field(..., description="Task ID")
-    title: str = Field(..., min_length=1, max_length=500, description="New task title")
     user_id: str = Field(..., description="User ID from JWT")
-
-    @validator('title')
-    def validate_title(cls, v):
-        if not v.strip():
-            raise ValueError("Title cannot be empty or whitespace")
-        return v.strip()
+    title: Optional[str] = None
+    description: Optional[str] = None
+    completed: Optional[bool] = None
+    priority: Optional[str] = None
+    tags: Optional[list] = None
+    due_at: Optional[str] = None
 
 
 class DeleteTaskParams(BaseModel):
@@ -65,10 +57,6 @@ TOOL_REGISTRY = {
     "list_tasks": {
         "function": tools.list_tasks,
         "validator": ListTasksParams
-    },
-    "complete_task": {
-        "function": tools.complete_task,
-        "validator": CompleteTaskParams
     },
     "update_task": {
         "function": tools.update_task,

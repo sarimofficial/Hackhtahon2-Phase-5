@@ -7,6 +7,8 @@ from prometheus_client import make_asgi_app
 from .config import settings
 from .database import init_db
 from .routers import tasks, chat, auth, cron
+# Import models to register them with SQLModel before init_db()
+from .models import Task, Conversation, Message, User
 from .middleware.correlation import CorrelationIdMiddleware
 from .middleware.metrics import MetricsMiddleware
 from .metrics import service_up, SERVICE_NAME, INSTANCE_ID
@@ -51,7 +53,20 @@ app.add_middleware(
     max_age=600,
 )
 
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+import traceback
+
 # Add monitoring middleware (order matters: correlation ID first, then metrics)
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    print(f"GLOBAL ERROR: {str(exc)}")
+    traceback.print_exc()
+    return JSONResponse(
+        status_code=500,
+        content={"detail": str(exc), "traceback": traceback.format_exc()},
+    )
+
 app.add_middleware(CorrelationIdMiddleware)
 app.add_middleware(MetricsMiddleware)
 
@@ -70,4 +85,4 @@ app.include_router(cron.router, prefix="/api")
 @app.get("/health")
 async def health_check():
     """Health check endpoint."""
-    return {"status": "healthy", "cors": "enabled"}
+    return {"status": "healthy", "cors": "enabled", "db_models": "loaded"}

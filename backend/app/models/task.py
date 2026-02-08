@@ -24,5 +24,6 @@ class Task(TaskBase, table=True):
     reminder_sent: bool = Field(default=False, index=True)
     priority: Optional[str] = Field(default="medium", max_length=20)
     rrule: Optional[str] = Field(default=None, max_length=500)
+    tags: Optional[str] = Field(default=None, max_length=500)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)

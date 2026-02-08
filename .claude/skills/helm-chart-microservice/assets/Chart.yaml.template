@@ -1,0 +1,6 @@
+apiVersion: v2
+name: {{SERVICE_NAME}}
+description: A Helm chart for {{SERVICE_DESCRIPTION}}
+type: application
+version: 0.1.0
+appVersion: "1.0"

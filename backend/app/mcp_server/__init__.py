@@ -6,50 +6,84 @@ from typing import Dict, Any
 TOOL_DEFINITIONS = [
     {
         "name": "add_task",
-        "description": "Create a new task for the user",
+        "description": "Create a new task with optional priority, tags, and due date",
         "parameter_definitions": {
             "title": {
-                "description": "Task title (1-500 characters)",
+                "description": "Task title (1-200 characters)",
                 "type": "string",
                 "required": True
-            }
-        }
-    },
-    {
-        "name": "list_tasks",
-        "description": "List all tasks for the user, optionally filtered by status",
-        "parameter_definitions": {
-            "status": {
-                "description": "Filter tasks by completion status (pending, completed, all)",
+            },
+            "description": {
+                "description": "Optional detailed description",
+                "type": "string",
+                "required": False
+            },
+            "priority": {
+                "description": "Priority level (low, medium, high, urgent)",
+                "type": "string",
+                "required": False
+            },
+            "tags": {
+                "description": "List of tags (e.g., ['work', 'personal'])",
+                "type": "list",
+                "required": False
+            },
+            "due_at": {
+                "description": "ISO format date string (e.g., 2026-02-10T15:00:00)",
                 "type": "string",
                 "required": False
             }
         }
     },
     {
-        "name": "complete_task",
-        "description": "Mark a task as completed",
+        "name": "list_tasks",
+        "description": "List user tasks with optional filters",
         "parameter_definitions": {
-            "task_id": {
-                "description": "Unique identifier of the task to complete",
+            "status": {
+                "description": "Filter by 'pending' or 'completed'",
                 "type": "string",
-                "required": True
+                "required": False
+            },
+            "priority": {
+                "description": "Filter by priority",
+                "type": "string",
+                "required": False
             }
         }
     },
     {
         "name": "update_task",
-        "description": "Update a task's title",
+        "description": "Update any field of an existing task",
         "parameter_definitions": {
             "task_id": {
-                "description": "Unique identifier of the task to update",
+                "description": "The ID of the task to update",
                 "type": "string",
                 "required": True
             },
             "title": {
-                "description": "New task title (1-500 characters)",
+                "description": "Updated title",
                 "type": "string",
-                "required": True
+                "required": False
+            },
+            "description": {
+                "description": "Updated description",
+                "type": "string",
+                "required": False
+            },
+            "completed": {
+                "description": "Update completion status (true/false)",
+                "type": "boolean",
+                "required": False
+            },
+            "priority": {
+                "description": "Updated priority (low, medium, high, urgent)",
+                "type": "string",
+                "required": False
+            },
+            "tags": {
+                "description": "Updated tags list",
+                "type": "list",
+                "required": False
             }
         }
     },

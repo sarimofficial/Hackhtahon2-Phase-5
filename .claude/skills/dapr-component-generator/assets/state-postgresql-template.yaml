@@ -1,0 +1,19 @@
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: {{COMPONENT_NAME}}
+  namespace: todo
+spec:
+  type: state.postgresql
+  version: v1
+  metadata:
+  - name: connectionString
+    secretKeyRef:
+      name: {{SECRET_NAME}}
+      key: connectionString
+  - name: tableName
+    value: "{{TABLE_NAME}}"
+  - name: metadataTableName
+    value: "{{METADATA_TABLE_NAME}}"
+  - name: timeoutInSeconds
+    value: "30"

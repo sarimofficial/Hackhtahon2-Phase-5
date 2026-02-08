@@ -13,13 +13,13 @@ from starlette.types import ASGIApp
 import time
 from typing import Callable
 
-from metrics import (
+from ..metrics import (
     http_requests_total,
     http_request_duration_seconds,
     http_request_errors_total,
     SERVICE_NAME
 )
-from logging_config import logger
+from ..logging_config import logger
 
 
 class MetricsMiddleware(BaseHTTPMiddleware):

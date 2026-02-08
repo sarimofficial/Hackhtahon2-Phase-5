@@ -1,0 +1,78 @@
+# Default values for {{SERVICE_NAME}}
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+image:
+  repository: {{IMAGE_REPOSITORY}}
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations:
+  dapr.io/enabled: "true"
+  dapr.io/app-id: "{{DAPR_APP_ID}}"
+  dapr.io/app-port: "{{APP_PORT}}"
+  dapr.io/log-level: "info"
+
+podSecurityContext: {}
+
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: {{APP_PORT}}
+  targetPort: {{APP_PORT}}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+# Environment variables from secrets
+envFrom:
+  - secretRef:
+      name: {{SECRET_NAME}}
+
+# Additional environment variables
+env: []
+
+# Volume mounts (if needed)
+volumeMounts: []
+
+volumes: []

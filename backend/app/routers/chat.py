@@ -5,13 +5,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from uuid import UUID
+from datetime import datetime
 from ..database import get_session
 from ..middleware.auth import verify_token, verify_user_access, TokenPayload
 from ..middleware.rate_limit import check_rate_limit
 from ..services.chat_service import get_chat_service
 
 
-router = APIRouter(prefix="/api", tags=["chat"])
+router = APIRouter(prefix="/api/chat", tags=["chat"])
 
 
 class ChatRequest(BaseModel):
@@ -38,7 +39,7 @@ class ChatResponse(BaseModel):
     )
 
 
-@router.post("/{user_id}/chat", response_model=ChatResponse)
+@router.post("/{user_id}", response_model=ChatResponse)
 async def chat(
     user_id: str,
     request: ChatRequest,
@@ -47,34 +48,11 @@ async def chat(
 ):
     """
     Send a message to the AI chatbot.
-
-    This endpoint:
-    - Validates JWT authentication
-    - Enforces rate limiting (60 requests/minute per user)
-    - Validates conversation ownership if conversation_id provided
-    - Processes message through Cohere AI with tool execution
-    - Persists conversation history to database
-
-    Args:
-        user_id: User identifier from URL path
-        request: Chat request with message and optional conversation_id
-        token: JWT token payload (injected by auth middleware)
-        session: Database session (injected)
-
-    Returns:
-        ChatResponse with conversation_id, AI response, and tool_calls
-
-    Raises:
-        401: Invalid or expired JWT token
-        403: User trying to access another user's conversation
-        429: Rate limit exceeded (60 requests/minute)
-        404: Conversation not found
-        500: Internal server error
     """
-    # Verify user access (user can only access their own resources)
+    # Verify user access
     verify_user_access(user_id, token)
 
-    # Check rate limit (60 requests/minute per user)
+    # Check rate limit
     await check_rate_limit(user_id)
 
     # Validate and parse conversation_id if provided
@@ -92,34 +70,23 @@ async def chat(
     chat_service = get_chat_service()
 
     # Process message
-    try:
-        result = await chat_service.process_message(
-            session=session,
-            user_id=user_id,
-            user_email=token.email,
-            message=request.message,
-            conversation_id=conversation_id_uuid
-        )
+    result = await chat_service.process_message(
+        session=session,
+        user_id=user_id,
+        user_email=token.email,
+        message=request.message,
+        conversation_id=conversation_id_uuid
+    )
 
-        # Check for errors in result
-        if "error" in result:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail=result["error"]
-            )
-
-        return ChatResponse(
-            conversation_id=result["conversation_id"],
-            response=result["response"],
-            tool_calls=result.get("tool_calls", [])
-        )
-
-    except HTTPException:
-        # Re-raise HTTP exceptions
-        raise
-    except Exception as e:
-        # Log error server-side (would add proper logging here)
+    # Check for errors in result
+    if "error" in result:
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="An error occurred while processing your message. Please try again."
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=result["error"]
         )
+
+    return ChatResponse(
+        conversation_id=result["conversation_id"],
+        response=result["response"],
+        tool_calls=result.get("tool_calls", [])
+    )

@@ -1,0 +1,16 @@
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: reminder-cron
+  namespace: todo
+spec:
+  type: bindings.cron
+  version: v1
+  metadata:
+  # Cron schedule: every 5 minutes
+  - name: schedule
+    value: "*/5 * * * *"
+
+  # Binding direction (input = triggers application)
+  - name: direction
+    value: "input"

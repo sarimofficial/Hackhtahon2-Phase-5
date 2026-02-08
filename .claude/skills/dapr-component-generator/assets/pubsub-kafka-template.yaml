@@ -1,0 +1,25 @@
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: {{COMPONENT_NAME}}
+  namespace: todo
+spec:
+  type: pubsub.kafka
+  version: v1
+  metadata:
+  - name: brokers
+    value: "{{KAFKA_BROKERS}}"
+  - name: authType
+    value: "{{AUTH_TYPE}}"
+  - name: saslUsername
+    secretKeyRef:
+      name: {{SECRET_NAME}}
+      key: saslUsername
+  - name: saslPassword
+    secretKeyRef:
+      name: {{SECRET_NAME}}
+      key: saslPassword
+  - name: maxMessageBytes
+    value: "1024000"
+  - name: consumerGroup
+    value: "{{CONSUMER_GROUP}}"

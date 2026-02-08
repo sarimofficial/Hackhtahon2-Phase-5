@@ -12,7 +12,7 @@ import structlog
 
 from ..database import get_session
 from ..models.task import Task
-from ...src.events.publisher import publish_task_event
+from src.events.publisher import publish_task_event
 
 logger = structlog.get_logger()
 

@@ -3,7 +3,7 @@ import './globals.css'
 import { ReactNode } from 'react'
 
 export const metadata: Metadata = {
-  title: 'Todo App - Phase III',
+  title: 'Todo App - Phase V Cloud Native',
   description: 'Full-Stack Todo Web Application',
 }
 

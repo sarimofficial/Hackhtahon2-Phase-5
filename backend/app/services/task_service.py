@@ -30,10 +30,15 @@ async def create_task(
     session: AsyncSession, user_id: str, task_data: TaskCreate
 ) -> Task:
     """Create a new task for a user."""
+    tags_str = ",".join(task_data.tags) if task_data.tags is not None else None
     task = Task(
         user_id=user_id,
         title=task_data.title,
         description=task_data.description,
+        due_at=task_data.due_at,
+        priority=task_data.priority,
+        rrule=task_data.rrule,
+        tags=tags_str,
     )
     session.add(task)
     await session.commit()
@@ -53,6 +58,16 @@ async def update_task(
         task.title = task_data.title
     if task_data.description is not None:
         task.description = task_data.description
+    if task_data.completed is not None:
+        task.completed = task_data.completed
+    if task_data.due_at is not None:
+        task.due_at = task_data.due_at
+    if task_data.priority is not None:
+        task.priority = task_data.priority
+    if task_data.rrule is not None:
+        task.rrule = task_data.rrule
+    if task_data.tags is not None:
+        task.tags = ",".join(task_data.tags) if task_data.tags is not None else None
 
     task.updated_at = datetime.utcnow()
     session.add(task)

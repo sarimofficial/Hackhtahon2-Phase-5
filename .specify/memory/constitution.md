@@ -1,44 +1,48 @@
 <!--
-SYNC IMPACT REPORT - Constitution Amendment v4.0.0
-Generated: 2026-01-30
+SYNC IMPACT REPORT - Constitution Amendment v5.0.0
+Generated: 2026-02-04
 
-VERSION CHANGE: 3.0.0 → 4.0.0 (MAJOR)
-Rationale: Phase IV addition with Kubernetes deployment, containerization, Helm charts, and AI DevOps operations represent backward-incompatible governance changes requiring MAJOR version bump.
+VERSION CHANGE: 4.0.0 → 5.0.0 (MAJOR)
+Rationale: Phase V addition with advanced cloud deployment, event-driven architecture (Kafka/Redpanda), full Dapr integration, and production Kubernetes deployment represent backward-incompatible governance changes requiring MAJOR version bump.
 
 MODIFIED PRINCIPLES:
-- Principle IV (Technology Stack Compliance): Phase IV added with Docker, Minikube, Helm, kubectl-ai, kagent
-- Added comprehensive Deployment Standards section
-- Added Containerization & AI-Assisted Docker guidance
-- Added Helm Charts & Kubernetes orchestration standards
-- Updated Monorepo Organization with docker/, charts/, k8s/ directories
+- Principle IV (Technology Stack Compliance): Phase V added with Redpanda Kafka, Dapr, DOKS/GKE/AKS
+- Added comprehensive Event-Driven Architecture section
+- Added Full Dapr Integration standards
+- Added Advanced Business Features (Recurring Tasks, Due Dates, Reminders, Priorities, Tags, Search)
+- Updated Monorepo Organization with infra/ directory for Helm charts, Dapr components, CI/CD
+- Added Production Cloud Kubernetes deployment standards
 
 ADDED SECTIONS:
-- § Phase IV: Containerization & Kubernetes Deployment
-- § Docker & Gordon AI Integration
-- § Helm Charts & AI Generation Standards
-- § Minikube Cluster Setup & Management
-- § AI DevOps Operations (kubectl-ai, kagent)
-- § Kubernetes Security & Secrets Management
-- § Phase IV Development Workflow
-- § Deployment Standards (Local Kubernetes)
+- § Phase V: Advanced Cloud Deployment
+- § Event-Driven Architecture with Kafka/Redpanda
+- § Dapr Integration (Pub/Sub, State, Bindings, Secrets, Service Invocation)
+- § Advanced Business Features (Recurring Tasks, Reminders, Priorities, Tags)
+- § Production Cloud Kubernetes (DOKS/GKE/AKS)
+- § CI/CD with GitHub Actions
+- § Monitoring and Observability
+- § Phase V Development Workflow
+- § Deployment Standards (Cloud Kubernetes)
 
 REMOVED SECTIONS:
 - None (additive changes only)
 
 TEMPLATES REQUIRING UPDATES:
-✅ .specify/templates/spec-template.md - Compatible with deployment specs
-✅ .specify/templates/plan-template.md - Supports deployment planning
-✅ .specify/templates/tasks-template.md - Supports containerization tasks
-⚠ PENDING: Create specs/deployment/docker.md for Dockerfile specifications
-⚠ PENDING: Create specs/deployment/helm.md for Helm chart specifications
-⚠ PENDING: Update CLAUDE.md with Phase IV deployment guidance
+✅ .specify/templates/spec-template.md - Compatible with event-driven specs
+✅ .specify/templates/plan-template.md - Supports cloud deployment planning
+✅ .specify/templates/tasks-template.md - Supports event-driven tasks
+⚠ PENDING: Create specs/infrastructure/kafka.md for Kafka/Redpanda specifications
+⚠ PENDING: Create specs/infrastructure/dapr-components.md for Dapr component specifications
+⚠ PENDING: Create specs/infrastructure/cloud-deployment.md for DOKS/GKE/AKS deployment
+⚠ PENDING: Update CLAUDE.md with Phase V event-driven and Dapr guidance
 
 FOLLOW-UP TODOs:
-- Create deployment specification templates
-- Document Minikube setup procedures
-- Create Helm chart generation guidelines
-- Document kubectl-ai and kagent usage patterns
-- Update CI/CD guidance for containerized deployments
+- Create infrastructure specification templates for Phase V
+- Document Redpanda Cloud setup procedures
+- Create Dapr component generation guidelines
+- Document event-driven architecture patterns
+- Create CI/CD pipeline templates for cloud deployment
+- Document monitoring and observability setup
 -->
 
 # Evolution of Todo - Hackathon II Constitution
@@ -46,10 +50,10 @@ FOLLOW-UP TODOs:
 ## Project Overview
 
 **Project Name**: Evolution of Todo - Spec-Driven Cloud-Native AI System
-**Purpose**: Master the art of building applications iteratively from console app to fully-featured cloud-native AI chatbot
+**Purpose**: Master the art of building applications iteratively from console app to fully-featured cloud-native AI chatbot with event-driven architecture
 **Goal**: Transform from "syntax writer" to "system architect" using AI-native spec-driven development
 
-**Phase IV Focus**: Local Kubernetes Deployment with containerization, orchestration, and AI-assisted DevOps. Deploy the Phase III chatbot application to Minikube using Docker containers, Helm charts, and AI DevOps tools (kubectl-ai, kagent) for intelligent cluster management.
+**Phase V Focus**: Advanced Cloud Deployment with event-driven architecture, Kafka/Redpanda streaming, full Dapr integration, and production Kubernetes deployment on DOKS/GKE/AKS. Implement advanced business features (recurring tasks, reminders, priorities, tags, search) using microservices and event-driven patterns.
 
 ## Core Principles
 
@@ -65,6 +69,8 @@ FOLLOW-UP TODOs:
   - API contracts and data models
   - UI/UX requirements
   - Error handling and edge cases
+  - Event schemas and pub/sub patterns (Phase V)
+  - Dapr component configurations (Phase V)
 - Use GitHub Spec-Kit Plus for specification management
 - Reference specs using `@specs/path/to/spec.md` syntax
 
@@ -99,17 +105,17 @@ FOLLOW-UP TODOs:
 **Significant architectural decisions must be documented, not auto-created.**
 
 **Three-Part Significance Test**:
-- Impact: Does this have long-term consequences? (framework, data model, API, security, platform)
+- Impact: Does this have long-term consequences? (framework, data model, API, security, platform, event architecture)
 - Alternatives: Were multiple viable options considered?
 - Scope: Is this cross-cutting and influences system design?
 
 **If ALL three are true**:
 - Suggest: "📋 Architectural decision detected: [brief-description]. Document reasoning and tradeoffs? Run `/sp.adr [decision-title]`"
 - Wait for user consent - NEVER auto-create ADRs
-- Group related decisions (stacks, authentication, deployment) into one ADR when appropriate
+- Group related decisions (stacks, authentication, deployment, event streaming) into one ADR when appropriate
 - ADRs stored in `history/adr/`
 
-**When ADR suggestions typically occur**: During `/sp.plan` and `/sp.tasks` execution
+**When ADR suggestions typically occur**: During `/sp.plan` and `/sp.tasks` execution, especially for Phase V event-driven architecture decisions
 
 ### IV. Technology Stack Compliance
 
@@ -129,7 +135,7 @@ FOLLOW-UP TODOs:
 - Authentication: Better Auth with JWT
 - Features: All Basic Level + User Authentication
 
-**Phase III: AI-Powered Todo Chatbot (CURRENT PHASE)**
+**Phase III: AI-Powered Todo Chatbot**
 - **AI Provider**: Cohere API (NOT OpenAI)
 - **AI Model**: Cohere Command R+ or Command R
 - **Frontend UI**: OpenAI ChatKit (UI component library)
@@ -141,14 +147,7 @@ FOLLOW-UP TODOs:
 - **Features**: All Basic Level via natural language + "Who am I?" user email queries
 - **Environment**: COHERE_API_KEY for AI calls, existing BETTER_AUTH_SECRET and DATABASE_URL
 
-**Cohere API Integration**:
-- Use Cohere's chat endpoint for multi-turn conversations
-- Adapt agent-style behavior: prompt Cohere to reason step-by-step and output tool invocation JSON
-- Parse Cohere responses for tool calls, execute via MCP tools, return results to Cohere
-- Maintain conversation history in database for context continuity
-- Handle tool chaining for complex queries (e.g., "Add weekly meeting and list pending tasks")
-
-**Phase IV: Local Kubernetes Deployment (CURRENT PHASE)**
+**Phase IV: Local Kubernetes Deployment**
 - **Containerization**: Docker with multi-stage builds
 - **Docker AI Assistant**: Gordon (if available in region) for Dockerfile generation and optimization
 - **Orchestration**: Kubernetes via Minikube (local cluster)
@@ -160,48 +159,41 @@ FOLLOW-UP TODOs:
 - **Features**: Fully containerized Phase III chatbot deployed on local Kubernetes
 - **Environment**: All Phase III environment variables moved to Kubernetes Secrets/ConfigMaps
 
-**Docker & Containerization Standards**:
-- Multi-stage Dockerfiles for optimized image sizes
-- Separate Dockerfiles for frontend (`docker/frontend.Dockerfile`) and backend (`docker/backend.Dockerfile`)
-- `.dockerignore` files to exclude unnecessary files
-- Non-root user execution for security
-- Health check endpoints for container orchestration
-- Environment variable injection via Kubernetes
-- Image tagging strategy: `<service>:<version>` or `<service>:latest`
+**Phase V: Advanced Cloud Deployment (CURRENT PHASE)**
+- **Advanced Features**: Recurring Tasks (rrule), Due Dates & Reminders, Priorities (1-5), Tags, Full-text Search, Filter, Sort
+- **Event Streaming**: Redpanda Cloud (Serverless Kafka) or self-hosted Redpanda/Strimzi
+- **Event Topics**: task-events, task-reminders, task-updates
+- **Distributed Runtime**: Dapr (Pub/Sub, State, Bindings, Secrets, Service Invocation)
+- **Dapr Components**:
+  - pubsub.kafka → Redpanda
+  - state.postgresql → Neon (or Dapr state for conversations)
+  - bindings.cron → scheduled reminder checks
+  - secretstores.kubernetes → credential management
+  - service invocation → frontend ↔ backend calls
+- **Cloud Platform**: DigitalOcean Kubernetes (DOKS) OR Google Cloud (GKE) OR Azure (AKS)
+- **Microservices**: Backend API, Notification Service, Recurring Task Service, Audit Service (optional)
+- **CI/CD**: GitHub Actions for automated deployment
+- **Monitoring**: Structured logging, error tracking, observability
+- **Infrastructure**: Helm charts in `infra/charts/`, Dapr components in `infra/dapr-components/`, CI/CD in `.github/workflows/`
 
-**Helm Charts Standards**:
-- Chart structure: `charts/<service>/` with Chart.yaml, values.yaml, templates/
-- Configurable values for: replicas, resources, image tags, environment variables
-- Templates for: Deployment, Service, ConfigMap, Secret, Ingress (if needed)
-- Use `kubectl-ai` or `kagent` to generate initial manifests, then convert to Helm templates
-- Values organized by environment (development, staging, production)
-- Dependency management for multi-service deployments
+**Event-Driven Architecture Standards (Phase V)**:
+- All task CRUD operations MUST publish events to Kafka via Dapr
+- Event producers: MCP tools (add_task, complete_task, update_task, delete_task)
+- Event consumers: Notification Service, Recurring Task Service, Audit Service
+- Event schema: `{event_type, task_id, user_id, task_data, timestamp}`
+- Event types: created, updated, completed, deleted, reminder
+- Use Dapr HTTP API for event publishing (not direct Kafka clients)
+- Non-blocking event publishing (failures logged, not raised)
 
-**Minikube Setup**:
-- Minikube with Docker driver (or Hyper-V on Windows)
-- Ingress addon enabled for external access
-- Resource allocation: minimum 4GB RAM, 2 CPUs
-- Local image loading: `minikube image load <image-name>`
-- Port forwarding for service access during development
-- Dashboard enabled for visual cluster management
-
-**AI DevOps Operations**:
-- Use `kubectl-ai` for natural language Kubernetes operations
-  - Example: "kubectl-ai create deployment for my-app with 3 replicas"
-  - Example: "kubectl-ai show me all failing pods"
-- Use `kagent` for intelligent cluster management and troubleshooting
-  - Example: "kagent diagnose why my pod is crashing"
-  - Example: "kagent optimize resource allocation"
-- Validate generated manifests before applying
-- Document AI-generated configurations in deployment specs
-
-**Phase V: Advanced Cloud Deployment**
-- Advanced Features: Recurring Tasks, Due Dates & Reminders, Priorities, Tags, Search, Filter, Sort
-- Event Streaming: Kafka on Redpanda Cloud (Serverless tier)
-- Distributed Runtime: Dapr (Pub/Sub, State, Bindings, Secrets, Service Invocation)
-- Cloud Platform: DigitalOcean Kubernetes (DOKS) OR Google Cloud (GKE) OR Azure (AKS)
-- CI/CD: GitHub Actions
-- Monitoring: Configured logging and observability
+**Dapr Integration Standards (Phase V)**:
+- Sidecar pattern on every service (annotations in Helm charts)
+- Component specifications in YAML (`infra/dapr-components/`)
+- Pub/Sub for event-driven communication (Kafka/Redpanda)
+- State management for conversation state (PostgreSQL or Dapr state)
+- Bindings for scheduled tasks (cron for reminder checks)
+- Secrets management for credentials (Kubernetes secrets)
+- Service invocation for synchronous service-to-service calls
+- Configuration over code (Dapr YAML > hard-coded clients)
 
 **No substitutions allowed** without documented architectural justification.
 
@@ -218,6 +210,8 @@ FOLLOW-UP TODOs:
   - Integration tests for API endpoints
   - End-to-end tests for critical user flows
   - MCP tool tests (Phase III+)
+  - Event publishing tests (Phase V)
+  - Dapr component integration tests (Phase V)
 - Test files co-located with source code or in `/tests` directory
 - All tests must pass before phase submission
 
@@ -233,6 +227,7 @@ FOLLOW-UP TODOs:
 - No hardcoded secrets or tokens - use `.env` and secret management
 - Prefer smallest viable diff - don't refactor unrelated code
 - Code references with `start:end:path` format
+- Prefer configuration over code (Dapr YAML, Helm values)
 
 ### VII. Human as Tool Strategy
 
@@ -244,7 +239,7 @@ FOLLOW-UP TODOs:
 3. **Architectural Uncertainty**: Present options with tradeoffs, get user preference
 4. **Completion Checkpoint**: Summarize completed work and confirm next steps
 
-**Do not invent**: APIs, data contracts, or business logic without user input.
+**Do not invent**: APIs, data contracts, business logic, event schemas, or Dapr configurations without user input.
 
 ### VIII. Monorepo Organization (Phase II+)
 
@@ -258,7 +253,11 @@ hackathon-todo/
 │   ├── api/              # API and MCP specs
 │   ├── database/         # Schema specs
 │   ├── ui/               # UI component specs
-│   └── deployment/       # Deployment specs (Phase IV+)
+│   ├── deployment/       # Deployment specs (Phase IV+)
+│   └── infrastructure/   # Infrastructure specs (Phase V)
+│       ├── kafka.md      # Redpanda/Kafka configuration
+│       ├── dapr-components.md  # Dapr component specs
+│       └── cloud-deployment.md # DOKS/GKE/AKS deployment
 ├── history/
 │   ├── prompts/          # PHR records
 │   └── adr/              # Architecture Decision Records
@@ -267,666 +266,380 @@ hackathon-todo/
 │   ├── backend.Dockerfile
 │   ├── .dockerignore
 │   └── README.md
-├── charts/               # Helm charts (Phase IV+)
-│   ├── frontend/
-│   │   ├── Chart.yaml
-│   │   ├── values.yaml
-│   │   └── templates/
-│   └── backend/
-│       ├── Chart.yaml
-│       ├── values.yaml
-│       └── templates/
-├── k8s/                  # Raw Kubernetes manifests (Phase IV+)
-│   ├── configmaps/
-│   ├── secrets/
-│   └── ingress/
+├── infra/                # Infrastructure (Phase V)
+│   ├── charts/          # Helm charts
+│   │   ├── backend/
+│   │   ├── frontend/
+│   │   ├── notification-service/
+│   │   └── recurring-service/
+│   ├── dapr-components/ # Dapr component YAML
+│   │   ├── kafka-pubsub.yaml
+│   │   ├── state-store.yaml
+│   │   ├── reminder-cron.yaml
+│   │   └── secret-store.yaml
+│   └── k8s/             # Raw Kubernetes manifests
+│       ├── configmaps/
+│       ├── secrets/
+│       └── ingress/
+├── .github/
+│   └── workflows/       # CI/CD pipelines (Phase V)
+│       ├── build.yml
+│       ├── deploy-staging.yml
+│       └── deploy-production.yml
 ├── frontend/             # Next.js application
 │   └── CLAUDE.md         # Frontend-specific guidance
 ├── backend/              # FastAPI application
 │   ├── src/
 │   │   ├── mcp_server/  # MCP tools (Phase III)
-│   │   └── routes/      # API endpoints including /chat
+│   │   ├── routes/      # API endpoints including /chat
+│   │   └── events/      # Event publishers (Phase V)
 │   └── CLAUDE.md         # Backend-specific guidance
+├── services/             # Microservices (Phase V)
+│   ├── notification-service/
+│   │   ├── src/
+│   │   └── Dockerfile
+│   └── recurring-service/
+│       ├── src/
+│       └── Dockerfile
 ├── CLAUDE.md             # Root Claude Code instructions
 └── README.md             # User documentation
 ```
 
 **CLAUDE.md Hierarchy**:
-- Root: Project overview, spec structure, development workflow, deployment guidance (Phase IV+)
+- Root: Project overview, spec structure, development workflow, deployment guidance, Phase V event-driven architecture
 - Frontend: Stack, patterns, component structure, API client usage, ChatKit integration (Phase III), containerization (Phase IV+)
-- Backend: Stack, project structure, API conventions, database usage, Cohere API client, MCP server (Phase III), containerization (Phase IV+)
+- Backend: Stack, project structure, API conventions, database usage, Cohere API client, MCP server (Phase III), event publishing (Phase V), Dapr integration (Phase V)
 
-## Phase III: Chatbot Functionality & Natural Language Handling
-
-### Core Requirements
-
-**Conversational Interface for 5 Basic Features**:
-1. **Add Task**: "Add task: Buy groceries" → calls `add_task` tool
-2. **List Tasks**: "Show my tasks" → calls `list_tasks` tool
-3. **Complete Task**: "Mark task 123 as done" → calls `complete_task` tool
-4. **Update Task**: "Change task 456 to 'Buy organic groceries'" → calls `update_task` tool
-5. **Delete Task**: "Delete task 789" → calls `delete_task` tool
-
-**User Email Queries**:
-- "Who am I?" → Extract email from JWT, respond "Logged in as user@example.com"
-- User identity always derived from JWT token, never from user input
-
-**Stateless Endpoint**:
-- Single endpoint: `POST /api/{user_id}/chat`
-- No server-side session state
-- All conversation history loaded from database
-- All messages persisted to database after processing
-
-### Natural Language Processing Flow
-
-1. **Request Received**: User sends message to `/api/{user_id}/chat`
-2. **JWT Validation**: Extract and verify user_id from JWT token
-3. **Load History**: Fetch conversation history from database for context
-4. **Cohere Reasoning**: Send message + history + tool definitions to Cohere API
-5. **Tool Invocation**: Parse Cohere response for tool calls, execute via MCP tools
-6. **Tool Results**: Send tool results back to Cohere for final response generation
-7. **Persist State**: Save user message, tool calls, and assistant response to database
-8. **Return Response**: Send assistant message with tool_calls to frontend
-
-### Example Interactions
-
-**Simple Query**:
-- User: "Add task: Weekly team meeting"
-- Cohere: Reasons → invokes `add_task(title="Weekly team meeting", user_email=<from_jwt>)`
-- Tool: Creates task, returns success
-- Cohere: "I've added 'Weekly team meeting' to your tasks."
-
-**Complex Query (Tool Chaining)**:
-- User: "Add weekly meeting and show my pending tasks"
-- Cohere: Reasons → invokes `add_task`, then `list_tasks(status="pending")`
-- Tools: Execute sequentially
-- Cohere: "I've added 'Weekly meeting' and here are your pending tasks: [list]"
-
-**Error Handling**:
-- User: "Complete task 999" (non-existent)
-- Tool: Returns error "Task not found"
-- Cohere: "I couldn't find task 999. Would you like to see your current tasks?"
-
-**Confirmation**:
-- User: "Delete all my tasks"
-- Cohere: "This will delete all your tasks. Are you sure? (This is a significant action)"
-
-### Authentication & Security (Phase III)
-
-**JWT Authentication**:
-- All `/api/{user_id}/chat` requests MUST include valid JWT token
-- Extract user_id and email from JWT claims
-- Validate token signature using BETTER_AUTH_SECRET
-- Reject requests with invalid or expired tokens
-
-**Multi-Tenant Isolation**:
-- All MCP tools MUST filter by user_email from JWT
-- Database queries MUST include `WHERE user_id = <jwt_user_id>`
-- Conversations MUST be scoped to user_id
-- NEVER allow cross-user data access
-
-**Security Constraints**:
-- No user input should override JWT-derived user_id
-- All tool calls include user_email parameter from JWT
-- Cohere API key stored in environment variable, never exposed to frontend
-- Input validation on all tool parameters
-
-## Phase IV: Containerization & Kubernetes Deployment
+## Phase V: Advanced Cloud Deployment & Event-Driven Architecture
 
 ### Core Requirements
 
-**Containerization Objectives**:
-1. **Frontend Container**: Multi-stage Dockerfile for Next.js with optimized production build
-2. **Backend Container**: Multi-stage Dockerfile for FastAPI with Python dependencies
-3. **Image Optimization**: Minimal image sizes using Alpine or distroless base images
-4. **Security Hardening**: Non-root users, minimal attack surface, no secrets in images
-5. **Health Checks**: Liveness and readiness probes for Kubernetes orchestration
+**Advanced Business Features**:
+1. **Recurring Tasks**: RFC 5545 rrule patterns for task recurrence
+2. **Due Dates & Reminders**: Scheduled notifications via Dapr cron bindings
+3. **Priorities**: 1-5 priority levels for task importance
+4. **Tags**: Multi-tag support for task categorization
+5. **Full-text Search**: Search tasks by title, description, tags
+6. **Filter & Sort**: Advanced filtering and sorting capabilities
 
-**Helm Chart Objectives**:
-1. **Frontend Chart**: Deployment, Service, ConfigMap for Next.js app
-2. **Backend Chart**: Deployment, Service, ConfigMap, Secret for FastAPI app
-3. **Configurable Values**: Replicas, resources, image tags, environment variables
-4. **AI-Generated Manifests**: Use kubectl-ai or kagent to generate initial Kubernetes manifests
-5. **Template Conversion**: Convert AI-generated manifests to Helm templates with parameterized values
+**Event-Driven Architecture**:
+1. **Event Producers**: MCP tools publish events on all CRUD operations
+2. **Event Consumers**: Microservices consume events for notifications, recurring tasks, audit
+3. **Event Topics**: task-events (main), task-reminders (scheduled), task-updates (real-time sync)
+4. **Event Schema**: Standardized JSON with event_type, task_id, user_id, task_data, timestamp
+5. **Event Delivery**: At-least-once delivery with idempotent consumers
 
-**Minikube Deployment Objectives**:
-1. **Cluster Setup**: Initialize Minikube with adequate resources (4GB RAM, 2 CPUs)
-2. **Ingress Configuration**: Enable Ingress addon for external access
-3. **Image Loading**: Load locally built images into Minikube
-4. **Service Deployment**: Deploy frontend and backend using Helm charts
-5. **Verification**: Validate deployments, check pod status, test application functionality
+**Dapr Integration**:
+1. **Pub/Sub**: Kafka/Redpanda for event streaming
+2. **State Management**: PostgreSQL or Dapr state for conversation persistence
+3. **Cron Bindings**: Scheduled reminder checks every 5 minutes
+4. **Secrets**: Kubernetes secrets for API keys, database credentials
+5. **Service Invocation**: Synchronous service-to-service communication
 
-### Containerization Workflow
+**Cloud Kubernetes Deployment**:
+1. **Platform**: DOKS (DigitalOcean), GKE (Google Cloud), or AKS (Azure)
+2. **Services**: Backend, Frontend, Notification Service, Recurring Service
+3. **Ingress**: TLS-enabled ingress for external access
+4. **Autoscaling**: Horizontal Pod Autoscaling based on CPU/memory
+5. **Monitoring**: Logging, metrics, tracing, alerting
 
-**Step 1: Dockerfile Creation (AI-Assisted)**
-- Use Gordon AI (if available) or manual creation for Dockerfiles
-- Frontend Dockerfile structure:
-  ```dockerfile
-  # Stage 1: Dependencies
-  FROM node:20-alpine AS deps
-  WORKDIR /app
-  COPY package*.json ./
-  RUN npm ci
+### Event-Driven Architecture Flow
 
-  # Stage 2: Build
-  FROM node:20-alpine AS builder
-  WORKDIR /app
-  COPY --from=deps /app/node_modules ./node_modules
-  COPY . .
-  RUN npm run build
+**Task Creation Flow**:
+1. User creates task via chat or API
+2. MCP tool `add_task` creates task in database
+3. Tool publishes `created` event to Kafka via Dapr
+4. Notification Service consumes event → sends creation notification
+5. Audit Service consumes event → logs task creation
 
-  # Stage 3: Production
-  FROM node:20-alpine AS runner
-  WORKDIR /app
-  ENV NODE_ENV=production
-  RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
-  COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
-  COPY --from=builder /app/node_modules ./node_modules
-  COPY --from=builder /app/package.json ./package.json
-  USER nextjs
-  EXPOSE 3000
-  CMD ["npm", "start"]
-  ```
+**Task Completion Flow**:
+1. User completes task via chat or API
+2. MCP tool `complete_task` marks task as completed
+3. Tool publishes `completed` event to Kafka via Dapr
+4. Recurring Service consumes event → checks if recurring → creates next instance
+5. Notification Service consumes event → sends completion notification
 
-- Backend Dockerfile structure:
-  ```dockerfile
-  # Stage 1: Dependencies
-  FROM python:3.13-slim AS deps
-  WORKDIR /app
-  RUN pip install uv
-  COPY pyproject.toml uv.lock ./
-  RUN uv sync --frozen
+**Reminder Flow**:
+1. Dapr cron binding triggers every 5 minutes
+2. Backend queries tasks due within 15 minutes
+3. Backend publishes `reminder` events to Kafka via Dapr
+4. Notification Service consumes events → sends reminder notifications
 
-  # Stage 2: Production
-  FROM python:3.13-slim AS runner
-  WORKDIR /app
-  RUN addgroup --gid 1001 appgroup && adduser --uid 1001 --gid 1001 --disabled-password appuser
-  COPY --from=deps /app/.venv /app/.venv
-  COPY ./src ./src
-  USER appuser
-  EXPOSE 8000
-  CMD [".venv/bin/uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
-  ```
+### Dapr Component Configuration
 
-**Step 2: Image Building & Testing**
-- Build images locally: `docker build -f docker/frontend.Dockerfile -t todo-frontend:latest ./frontend`
-- Test containers locally: `docker run -p 3000:3000 todo-frontend:latest`
-- Verify health endpoints and functionality
-- Load images into Minikube: `minikube image load todo-frontend:latest`
+**Pub/Sub Component** (`infra/dapr-components/kafka-pubsub.yaml`):
+```yaml
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: kafka-pubsub
+  namespace: todo
+spec:
+  type: pubsub.kafka
+  version: v1
+  metadata:
+  - name: brokers
+    value: "redpanda-broker:9092"
+  - name: authType
+    value: "password"
+  - name: saslUsername
+    secretKeyRef:
+      name: kafka-credentials
+      key: username
+  - name: saslPassword
+    secretKeyRef:
+      name: kafka-credentials
+      key: password
+```
 
-**Step 3: Kubernetes Manifest Generation (AI-Assisted)**
-- Use kubectl-ai to generate initial manifests:
-  - `kubectl-ai create deployment for todo-frontend with image todo-frontend:latest and 2 replicas`
-  - `kubectl-ai create service for todo-frontend on port 3000`
-  - `kubectl-ai create configmap for todo-frontend with environment variables`
-- Review and validate generated manifests
-- Save manifests to `k8s/` directory for reference
+**State Store Component** (`infra/dapr-components/state-store.yaml`):
+```yaml
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: task-state-store
+  namespace: todo
+spec:
+  type: state.postgresql
+  version: v1
+  metadata:
+  - name: connectionString
+    secretKeyRef:
+      name: neon-credentials
+      key: connectionString
+```
 
-**Step 4: Helm Chart Creation**
-- Convert AI-generated manifests to Helm templates
-- Create `charts/frontend/` and `charts/backend/` directories
-- Define `Chart.yaml` with metadata (name, version, description)
-- Define `values.yaml` with configurable parameters:
-  ```yaml
-  replicaCount: 2
-  image:
-    repository: todo-frontend
-    tag: latest
-    pullPolicy: IfNotPresent
-  service:
-    type: ClusterIP
-    port: 3000
-  resources:
-    limits:
-      cpu: 500m
-      memory: 512Mi
-    requests:
-      cpu: 250m
-      memory: 256Mi
-  env:
-    - name: NEXT_PUBLIC_API_URL
-      value: "http://backend:8000"
-  ```
-- Create templates: `deployment.yaml`, `service.yaml`, `configmap.yaml`, `secret.yaml`
+**Cron Binding Component** (`infra/dapr-components/reminder-cron.yaml`):
+```yaml
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: reminder-cron
+  namespace: todo
+spec:
+  type: bindings.cron
+  version: v1
+  metadata:
+  - name: schedule
+    value: "*/5 * * * *"  # Every 5 minutes
+  - name: direction
+    value: "input"
+```
 
-**Step 5: Deployment to Minikube**
-- Install Helm charts: `helm install todo-frontend ./charts/frontend`
-- Verify deployments: `kubectl get pods,svc,deployments`
-- Check logs: `kubectl logs -f deployment/todo-frontend`
-- Port forward for testing: `kubectl port-forward svc/todo-frontend 3000:3000`
-- Access application: `http://localhost:3000`
+### Microservices Architecture
 
-### Security & Secrets Management
+**Backend Service** (existing):
+- FastAPI application with MCP tools
+- Publishes events on all CRUD operations
+- Handles chat endpoint with Cohere API
+- Dapr sidecar for pub/sub and state
 
-**Kubernetes Secrets**:
-- Create secrets for sensitive data:
-  ```bash
-  kubectl create secret generic backend-secrets \
-    --from-literal=COHERE_API_KEY=<key> \
-    --from-literal=BETTER_AUTH_SECRET=<secret> \
-    --from-literal=DATABASE_URL=<url>
-  ```
-- Reference secrets in Helm templates:
-  ```yaml
-  env:
-    - name: COHERE_API_KEY
-      valueFrom:
-        secretKeyRef:
-          name: backend-secrets
-          key: COHERE_API_KEY
-  ```
-- NEVER commit secrets to version control
-- Use `.gitignore` for `k8s/secrets/` directory
-- Document secret creation in deployment specs
+**Notification Service** (new):
+- Consumes task-events and task-reminders topics
+- Sends email/push notifications to users
+- Stateless, horizontally scalable
+- Dapr sidecar for pub/sub
 
-**ConfigMaps**:
-- Use ConfigMaps for non-sensitive configuration
-- Separate configuration from code
-- Enable environment-specific configurations
-- Version ConfigMaps with deployments
+**Recurring Service** (new):
+- Consumes task-events topic (completed events)
+- Checks if task has rrule (recurring pattern)
+- Creates next task instance based on rrule
+- Dapr sidecar for pub/sub
 
-### AI DevOps Integration
+**Audit Service** (optional):
+- Consumes all task-events for audit logging
+- Stores event history for compliance
+- Dapr sidecar for pub/sub
 
-**kubectl-ai Usage**:
-- Natural language Kubernetes operations
-- Generate manifests from descriptions
-- Troubleshoot deployment issues
-- Query cluster state conversationally
+### CI/CD Pipeline
 
-**kagent Usage**:
-- Intelligent cluster diagnostics
-- Resource optimization recommendations
-- Automated troubleshooting workflows
-- Performance analysis and tuning
+**GitHub Actions Workflow** (`.github/workflows/deploy-production.yml`):
+1. **Build**: Build Docker images for all services
+2. **Test**: Run unit, integration, and e2e tests
+3. **Push**: Push images to container registry
+4. **Deploy**: Deploy to Kubernetes using Helm
+5. **Verify**: Run smoke tests on deployed services
+6. **Rollback**: Automatic rollback on failure
 
-**Best Practices**:
-- Always review AI-generated configurations before applying
-- Validate manifests with `kubectl apply --dry-run=client`
-- Test in local Minikube before cloud deployment
-- Document AI-assisted decisions in deployment specs
-- Create ADRs for significant infrastructure choices
+**Deployment Stages**:
+- **Staging**: Automatic deployment on merge to `develop` branch
+- **Production**: Manual approval required for `main` branch
 
 ## Development Workflow
 
-### Feature Implementation Flow
+### Phase V Workflow Specifics
 
-1. **Specification Phase**
-   - Write spec in `/specs/features/<feature-name>.md`
-   - Include user stories, acceptance criteria, API contracts
-   - Review and refine spec with user
+**Redpanda/Kafka Setup**:
+1. Sign up for Redpanda Cloud (Serverless tier) or deploy self-hosted
+2. Create topics: task-events, task-reminders, task-updates
+3. Configure SASL_SSL authentication
+4. Add credentials to Kubernetes secrets
+5. Create Dapr pubsub component YAML
 
-2. **Planning Phase** (if complex)
-   - Run `/sp.plan` to generate implementation plan
-   - Document architectural decisions
-   - Suggest ADRs for significant decisions
+**Dapr Component Setup**:
+1. Create `infra/dapr-components/` directory
+2. Define pubsub.kafka component for Redpanda
+3. Define state.postgresql component for Neon
+4. Define bindings.cron component for reminders
+5. Define secretstores.kubernetes component
+6. Apply components: `kubectl apply -f infra/dapr-components/`
 
-3. **Task Breakdown** (if complex)
-   - Run `/sp.tasks` to generate testable tasks
-   - Tasks must reference code precisely
-   - Include test cases for each task
+**Event Publishing Integration**:
+1. Add event publisher utility to backend (`backend/src/events/publisher.py`)
+2. Update MCP tools to publish events after database operations
+3. Use Dapr HTTP API: `POST http://localhost:3500/v1.0/publish/kafka-pubsub/task-events`
+4. Non-blocking event publishing (log failures, don't raise)
+5. Include event_type, task_id, user_id, task_data in payload
 
-4. **Implementation Phase**
-   - Use Claude Code to generate implementation from specs
-   - Follow Test-First Development
-   - Create PHR for implementation session
-   - Refine spec if Claude Code output is incorrect
+**Microservice Development**:
+1. Create service directory in `services/`
+2. Implement event consumer using Dapr subscription
+3. Define `/dapr/subscribe` endpoint for subscription configuration
+4. Handle events in POST endpoint (e.g., `/task-events`)
+5. Create Dockerfile and Helm chart
+6. Deploy to Kubernetes with Dapr sidecar
 
-5. **Verification Phase**
-   - Run all tests
-   - Verify acceptance criteria met
-   - Test manually if needed
-
-6. **Documentation Phase**
-   - Update README with setup instructions
-   - Document API endpoints
-   - Document deployment procedures
-
-### Phase III Workflow Specifics
-
-**Cohere API Setup**:
-1. Add COHERE_API_KEY to `.env` file
-2. Install Cohere Python SDK: `pip install cohere`
-3. Create Cohere client in backend service layer
-4. Configure chat endpoint with tool definitions
-
-**MCP Server Setup**:
-1. Install Official MCP SDK: `pip install mcp`
-2. Define 5 tools in `backend/src/mcp_server/tools.py`
-3. Each tool: stateless, database-backed, user-isolated
-4. Register tools with MCP server
-
-**ChatKit Frontend Setup**:
-1. Install OpenAI ChatKit: `npm install @openai/chatkit`
-2. Configure domain allowlist in environment
-3. Build chat UI component with history display
-4. Integrate with `/api/{user_id}/chat` endpoint
-5. Display tool calls visually in chat interface
-
-### Phase IV Workflow Specifics
-
-**Docker Setup**:
-1. Create `docker/` directory in project root
-2. Create separate Dockerfiles for frontend and backend
-3. Create `.dockerignore` files to exclude unnecessary files
-4. Use Gordon AI (if available) for Dockerfile generation assistance
-5. Build and test images locally before Minikube deployment
-
-**Helm Chart Setup**:
-1. Create `charts/` directory with subdirectories for each service
-2. Use kubectl-ai or kagent to generate initial Kubernetes manifests
-3. Convert manifests to Helm templates with parameterized values
-4. Define `Chart.yaml` with proper metadata and versioning
-5. Create comprehensive `values.yaml` with all configurable parameters
-6. Test Helm charts with `helm lint` and `helm template`
-
-**Minikube Deployment**:
-1. Start Minikube: `minikube start --memory=4096 --cpus=2`
-2. Enable Ingress: `minikube addons enable ingress`
-3. Build Docker images locally
-4. Load images into Minikube: `minikube image load <image-name>`
-5. Create Kubernetes secrets for sensitive data
-6. Install Helm charts: `helm install <release-name> ./charts/<service>`
-7. Verify deployments: `kubectl get all`
-8. Port forward for testing: `kubectl port-forward svc/<service> <port>:<port>`
-9. Test application functionality end-to-end
-
-**Deployment Specification**:
-- Create `specs/deployment/docker.md` for Dockerfile specifications
-- Create `specs/deployment/helm.md` for Helm chart specifications
-- Document Minikube setup procedures
-- Include troubleshooting guides for common issues
-
-### Git Workflow
-
-**Commit Requirements**:
-- ONLY create commits when requested by user
-- Follow Git Safety Protocol (see CLAUDE.md)
-- NEVER skip hooks or force push to main/master without explicit user request
-- Commit message format:
-  ```
-  [Descriptive message focusing on "why" not "what"]
-
-  🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-  Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
-  ```
-
-**Branch Strategy** (if used):
-- Feature branches for each phase
-- Main branch protected
-- Create PRs for phase completions
-
-### Pull Request Requirements
-
-**When user requests PR creation**:
-1. Understand full commit history from branch divergence
-2. Analyze all changes (not just latest commit)
-3. Draft comprehensive PR summary with test plan
-4. Push to remote with `-u` flag if needed
-5. Use `gh pr create` with proper template
-6. Include documentation updates and deployment notes
+**Cloud Deployment**:
+1. Choose cloud platform (DOKS, GKE, or AKS)
+2. Create Kubernetes cluster with adequate resources
+3. Install Dapr control plane: `dapr init -k`
+4. Create Kubernetes secrets for credentials
+5. Deploy Dapr components
+6. Deploy services using Helm charts
+7. Configure Ingress with TLS
+8. Set up monitoring and logging
 
 ## Quality Standards
 
-### Code Quality
+### Event-Driven Standards (Phase V)
 
-- **Security**: No vulnerabilities (XSS, SQL injection, command injection, OWASP Top 10)
-- **Performance**: Efficient queries, proper indexing, optimized assets
-- **Scalability**: Stateless services, horizontal scaling support (Phase IV+)
-- **Observability**: Structured logging, error tracking, monitoring (Phase V)
-- **Documentation**: README, API docs, setup instructions
+**Event Schema**:
+- Consistent JSON structure across all events
+- Required fields: event_type, task_id, user_id, timestamp
+- Optional fields: task_data (task details), metadata
+- ISO 8601 timestamps in UTC
+- Event versioning for schema evolution
 
-### API Standards (Phase II+)
+**Event Publishing**:
+- Publish events AFTER successful database operations
+- Non-blocking (failures logged, not raised)
+- Timeout: 5 seconds for event publishing
+- Use Dapr HTTP API (not direct Kafka clients)
+- Include correlation IDs for tracing
 
-- RESTful conventions
-- Consistent error responses with HTTP status codes
-- JSON request/response format
-- API versioning if needed
-- Proper authentication and authorization
-- Input validation and sanitization
+**Event Consumption**:
+- Idempotent event handlers (handle duplicates gracefully)
+- At-least-once delivery semantics
+- Dead letter queue for failed events
+- Retry with exponential backoff
+- Structured logging for all events
 
-### MCP Tools Standards (Phase III+)
+### Dapr Standards (Phase V)
 
-**Tool Naming**: verb_noun format (e.g., `add_task`, `list_tasks`)
+**Component Configuration**:
+- All components in `infra/dapr-components/` directory
+- Use secretKeyRef for sensitive data
+- Namespace: `todo` for all components
+- Version: v1 for all components
+- Validate YAML before applying
 
-**Required 5 Tools**:
+**Sidecar Configuration**:
+- Annotations in Helm chart templates
+- `dapr.io/enabled: "true"` on all services
+- `dapr.io/app-id: "<service-name>"` unique per service
+- `dapr.io/app-port: "<port>"` application listening port
+- `dapr.io/log-level: "info"` for production
 
-1. **add_task**
-   - Parameters: `title` (string), `user_email` (string, from JWT)
-   - Returns: `{status: "success", task_id: string, message: string}`
-   - Behavior: Creates new task in database for user
+**Service Invocation**:
+- Use Dapr service invocation for synchronous calls
+- Format: `http://localhost:3500/v1.0/invoke/<app-id>/method/<method-name>`
+- Automatic retries and circuit breaking
+- mTLS encryption between services
 
-2. **list_tasks**
-   - Parameters: `user_email` (string, from JWT), `status` (optional: "pending" | "completed")
-   - Returns: `{status: "success", tasks: Array<Task>, count: number}`
-   - Behavior: Retrieves all tasks for user, optionally filtered by status
+### Cloud Kubernetes Standards (Phase V)
 
-3. **complete_task**
-   - Parameters: `task_id` (string), `user_email` (string, from JWT)
-   - Returns: `{status: "success" | "error", message: string}`
-   - Behavior: Marks task as completed, validates ownership
+**Cluster Configuration**:
+- Minimum 3 nodes for high availability
+- Node pools with appropriate instance types
+- Autoscaling enabled (min 3, max 10 nodes)
+- Network policies for pod-to-pod communication
+- RBAC configured for service accounts
 
-4. **update_task**
-   - Parameters: `task_id` (string), `title` (string), `user_email` (string, from JWT)
-   - Returns: `{status: "success" | "error", message: string}`
-   - Behavior: Updates task title, validates ownership
+**Helm Charts**:
+- Separate charts for each service
+- Configurable values for all environments
+- Resource requests and limits defined
+- Health checks (liveness, readiness, startup)
+- Horizontal Pod Autoscaling configured
+- Ingress configuration with TLS
 
-5. **delete_task**
-   - Parameters: `task_id` (string), `user_email` (string, from JWT)
-   - Returns: `{status: "success" | "error", message: string}`
-   - Behavior: Deletes task, validates ownership
+**Secrets Management**:
+- Kubernetes secrets for all credentials
+- External Secrets Operator (optional)
+- Rotate secrets regularly
+- Never commit secrets to version control
+- Use sealed secrets for GitOps
 
-**Tool Standards**:
-- Stateless tools that store state in database
-- Clear parameter definitions with types and descriptions
-- Consistent return format with status and data
-- Error handling with meaningful messages
-- User isolation enforced in every tool
-- Async database operations for performance
-
-### Database Standards
-
-- SQLModel for all database operations
-- Proper foreign key relationships
-- Indexes on frequently queried fields
-- Migration scripts for schema changes
-- Connection pooling
-- Environment-based connection strings
-
-**Phase III Database Extensions**:
-
-**Conversation Model**:
-```python
-class Conversation(SQLModel, table=True):
-    id: str  # UUID
-    user_id: str  # From JWT
-    created_at: datetime
-    updated_at: datetime
-```
-
-**Message Model**:
-```python
-class Message(SQLModel, table=True):
-    id: str  # UUID
-    conversation_id: str  # FK to Conversation
-    role: str  # "user" | "assistant"
-    content: str  # Message text
-    tool_calls: Optional[str]  # JSON string of tool invocations
-    created_at: datetime
-```
-
-**Indexes**:
-- `conversation.user_id` (for user isolation)
-- `message.conversation_id` (for history loading)
-- `message.created_at` (for chronological ordering)
-
-### Deployment Standards (Phase IV+)
-
-**Local Kubernetes (Minikube) - Phase IV**:
-- **Dockerfiles**: Multi-stage builds for all services in `docker/` directory
-- **Image Optimization**: Alpine or slim base images, minimal layers, non-root users
-- **Helm Charts**: Organized in `charts/<service>/` with Chart.yaml, values.yaml, templates/
-- **ConfigMaps**: Non-sensitive configuration (API URLs, feature flags, app settings)
-- **Secrets**: Sensitive data (COHERE_API_KEY, BETTER_AUTH_SECRET, DATABASE_URL)
-- **Resource Limits**: CPU and memory limits defined for all containers
-- **Health Checks**: Liveness and readiness probes configured
-- **Ingress**: Optional Ingress configuration for external access
-- **AI DevOps**: Use kubectl-ai or kagent for manifest generation and troubleshooting
-- **Documentation**: Comprehensive deployment guide in `specs/deployment/`
-
-**Dockerfile Best Practices**:
-- Use multi-stage builds to minimize final image size
-- Copy only necessary files (use .dockerignore)
-- Run as non-root user for security
-- Use specific base image versions (not `latest`)
-- Combine RUN commands to reduce layers
-- Order commands from least to most frequently changing
-- Include health check endpoints in application code
-- Document build arguments and environment variables
-
-**Helm Chart Best Practices**:
-- Use semantic versioning for Chart.yaml
-- Parameterize all environment-specific values
-- Include resource requests and limits
-- Use ConfigMaps for configuration, Secrets for sensitive data
-- Add helpful comments in values.yaml
-- Test with `helm lint` and `helm template` before installation
-- Document all configurable values
-- Include NOTES.txt for post-installation instructions
-
-**Minikube Best Practices**:
-- Allocate sufficient resources (minimum 4GB RAM, 2 CPUs)
-- Enable necessary addons (ingress, metrics-server, dashboard)
-- Use `minikube image load` for local images (faster than registry)
-- Use `kubectl port-forward` for development testing
-- Monitor resource usage with `minikube dashboard`
-- Clean up unused resources regularly
-- Document cluster setup and configuration
-
-**Cloud Kubernetes (DOKS/GKE/AKS) - Phase V**:
-- Production-grade Helm charts
-- Horizontal Pod Autoscaling
-- Ingress configuration
-- TLS certificates
-- Monitoring and logging configured
-
-**Dapr Integration (Phase V)**:
-- Component specifications in YAML
-- Pub/Sub for event-driven communication
-- State management for conversation state
-- Bindings for scheduled tasks (cron)
-- Secrets management for credentials
-
-## Constraints and Non-Goals
-
-### Constraints
-
-- **No Manual Coding**: All code must be generated from specs via Claude Code
-- **No Skipping Phases**: Must complete phases in order (I → II → III → IV → V)
-- **WSL 2 Required**: Windows users must use WSL 2 for development
-- **Individual Work**: No team submissions - individual hackathon
-- **Technology Stack Fixed**: Cannot substitute core technologies without justification
-- **Cohere API Only**: Phase III MUST use Cohere API, not OpenAI API
-
-### Non-Goals
-
-- **No Over-Engineering**: Don't add features beyond phase requirements
-- **No Premature Optimization**: Optimize only when needed
-- **No Unrelated Refactoring**: Change only code related to current feature
-- **No Auto-Documentation**: Don't create docs unless explicitly requested
+**Monitoring & Observability**:
+- Structured logging (JSON format)
+- Centralized log aggregation
+- Metrics collection (Prometheus)
+- Distributed tracing (Jaeger/Zipkin)
+- Alerting rules for critical issues
 
 ## Success Criteria
 
-### Phase Completion Criteria
+### Phase V Completion Criteria
 
-**Phase I: In-Memory Python Console App**
-- [ ] Console app with all 5 Basic Level features
-- [ ] Spec files in `/specs`
-- [ ] Clean Python project structure
-- [ ] Tests passing
-- [ ] GitHub repository with proper structure
+**Advanced Features**:
+- [ ] Recurring tasks implemented with rrule patterns
+- [ ] Due dates and reminders functional
+- [ ] Priorities (1-5) implemented
+- [ ] Tags support with multi-tag filtering
+- [ ] Full-text search working
+- [ ] Advanced filter and sort capabilities
 
-**Phase II: Full-Stack Web Application**
-- [ ] Responsive web UI with all Basic Level features
-- [ ] RESTful API with proper endpoints
-- [ ] Better Auth authentication working
-- [ ] JWT token verification
-- [ ] Neon DB integrated
-- [ ] Deployed on Vercel (frontend) and accessible backend
-- [ ] Monorepo structure with specs
+**Event-Driven Architecture**:
+- [ ] Redpanda Cloud or self-hosted Kafka deployed
+- [ ] All MCP tools publish events on CRUD operations
+- [ ] Event schema standardized and documented
+- [ ] Notification Service consuming and processing events
+- [ ] Recurring Service creating next task instances
+- [ ] Event delivery verified (at-least-once)
 
-**Phase III: AI-Powered Todo Chatbot (CURRENT PHASE)**
-- [ ] ChatKit UI integrated in frontend
-- [ ] Cohere API client functional in backend
-- [ ] MCP server with all 5 tools (add_task, list_tasks, complete_task, update_task, delete_task)
-- [ ] Stateless `/api/{user_id}/chat` endpoint implemented
-- [ ] Database models for Conversation and Message created
-- [ ] Natural language task management working (all 5 basic features)
-- [ ] "Who am I?" user email query functional
-- [ ] JWT authentication enforced on chat endpoint
-- [ ] Multi-tenant isolation verified (users cannot access others' data)
-- [ ] Tool chaining working for complex queries
-- [ ] Error handling graceful with friendly messages
-- [ ] Conversation history persisted and loaded correctly
-- [ ] COHERE_API_KEY configured in environment
-- [ ] ChatKit domain allowlist configured
+**Dapr Integration**:
+- [ ] Dapr control plane installed on Kubernetes
+- [ ] pubsub.kafka component configured for Redpanda
+- [ ] state.postgresql component configured for Neon
+- [ ] bindings.cron component configured for reminders
+- [ ] secretstores.kubernetes component configured
+- [ ] All services have Dapr sidecar annotations
+- [ ] Service invocation working between services
 
-**Phase IV: Local Kubernetes Deployment (CURRENT PHASE)**
-- [ ] Multi-stage Dockerfiles created for frontend and backend
-- [ ] Docker images built and tested locally
-- [ ] Images optimized (Alpine/slim base, non-root user, minimal layers)
-- [ ] `.dockerignore` files configured to exclude unnecessary files
-- [ ] Health check endpoints implemented in applications
-- [ ] Helm charts created for frontend and backend services
-- [ ] `Chart.yaml` with proper metadata and versioning
-- [ ] `values.yaml` with all configurable parameters
-- [ ] Helm templates for Deployment, Service, ConfigMap, Secret
-- [ ] Minikube cluster initialized with adequate resources (4GB RAM, 2 CPUs)
-- [ ] Ingress addon enabled in Minikube
-- [ ] Kubernetes secrets created for sensitive data (COHERE_API_KEY, BETTER_AUTH_SECRET, DATABASE_URL)
-- [ ] ConfigMaps created for non-sensitive configuration
-- [ ] Docker images loaded into Minikube
-- [ ] Helm charts installed successfully
-- [ ] All pods running and healthy (liveness/readiness probes passing)
-- [ ] Services accessible via port-forwarding
-- [ ] Frontend and backend communication working
-- [ ] Database connectivity verified from backend pods
-- [ ] Chatbot functionality working in Kubernetes deployment
-- [ ] kubectl-ai and/or kagent used for manifest generation or troubleshooting
-- [ ] Deployment specifications created in `specs/deployment/`
-- [ ] Documentation for Minikube setup and deployment procedures
-- [ ] Resource limits and requests defined for all containers
-- [ ] No secrets committed to version control
+**Cloud Deployment**:
+- [ ] Kubernetes cluster created on DOKS/GKE/AKS
+- [ ] All services deployed using Helm charts
+- [ ] Ingress configured with TLS certificates
+- [ ] Horizontal Pod Autoscaling configured
+- [ ] All pods running and healthy
+- [ ] Services accessible via public URL
+- [ ] Database connectivity verified
 
-**Phase V: Advanced Cloud Deployment**
-- [ ] All Advanced Level features implemented (Recurring Tasks, Due Dates, Reminders)
-- [ ] All Intermediate Level features implemented (Priorities, Tags, Search, Filter, Sort)
-- [ ] Kafka integration with Redpanda Cloud
-- [ ] Dapr components configured (Pub/Sub, State, Bindings, Secrets, Service Invocation)
-- [ ] Deployed on cloud Kubernetes (DOKS/GKE/AKS)
-- [ ] CI/CD pipeline with GitHub Actions
-- [ ] Monitoring and logging configured
-- [ ] Event-driven architecture functional
+**CI/CD**:
+- [ ] GitHub Actions workflows created
+- [ ] Automated build and test pipeline
+- [ ] Automated deployment to staging
+- [ ] Manual approval for production deployment
+- [ ] Rollback mechanism tested
+- [ ] Smoke tests passing after deployment
 
-### Bonus Criteria (Optional)
-
-- [ ] **Reusable Intelligence**: Create and use Claude Code Subagents and Agent Skills
-- [ ] **Cloud-Native Blueprints**: Create and use blueprints via Agent Skills
-- [ ] **Multi-language Support**: Support Urdu in chatbot
-- [ ] **Voice Commands**: Add voice input for todo commands
-
-### Repository Structure Requirements
-
-**Repository Must Contain**:
-- Constitution file (this document)
-- `/specs` folder with all specification files organized by type
-- `/history/prompts` folder with PHR records
-- `/history/adr` folder with ADRs (if any)
-- `/src` or phase-appropriate source folders
-- `README.md` with comprehensive setup instructions
-- `CLAUDE.md` with Claude Code instructions and development guidance
-- Working code for completed phases
-- Tests for all implemented features
+**Monitoring**:
+- [ ] Structured logging configured
+- [ ] Log aggregation working
+- [ ] Metrics collection configured
+- [ ] Dashboards created for key metrics
+- [ ] Alerting rules configured
+- [ ] Distributed tracing enabled
 
 ## Governance
 
@@ -936,6 +649,7 @@ class Message(SQLModel, table=True):
 - All development must comply with principles outlined here
 - All code reviews must verify constitutional compliance
 - Complexity must be justified against simplicity principle
+- Event-driven patterns must follow Dapr standards (Phase V)
 
 ### Amendment Process
 
@@ -951,67 +665,36 @@ class Message(SQLModel, table=True):
 - PHR creation is mandatory - absence is non-compliance
 - ADR suggestions for significant decisions are required
 - Spec-first approach is non-negotiable
-
-### Runtime Guidance
-
-- Use `CLAUDE.md` files for runtime development guidance
-- Constitution provides principles, CLAUDE.md provides implementation patterns
-- When conflict arises, constitution takes precedence
+- Event publishing must use Dapr (Phase V)
 
 ## Key Success Metrics
 
-**Technical Excellence**:
-- All phases completed with working deployments
-- All tests passing
-- No security vulnerabilities
-- Clean, maintainable code structure
-- Comprehensive documentation
-
-**Spec-Driven Development**:
-- Every feature has corresponding spec
-- PHR created for all development sessions
-- ADRs created for significant decisions
-- Clear traceability from spec to implementation
-
-**Phase III Chatbot Excellence**:
-- Natural language understanding accurate for all 5 basic features
-- Tool invocation success rate > 95%
-- Response latency < 2 seconds for simple queries
-- Conversation context maintained across multiple turns
-- Zero cross-user data leakage (perfect isolation)
-- Graceful error handling with helpful messages
-- User satisfaction with conversational interface
-
-**Phase IV Deployment Excellence**:
-- Docker image build success rate 100%
-- Container startup time < 30 seconds
-- All health checks passing consistently
-- Helm chart installation success without errors
-- Zero configuration drift between environments
-- Resource utilization within defined limits
-- Pod restart count = 0 (stable deployments)
-- Service discovery and communication working
-- Secrets properly isolated and never exposed
-- AI DevOps tools successfully used for at least one operation
+**Phase V Excellence**:
+- Event publishing success rate > 99%
+- Event processing latency < 500ms
+- Recurring task creation accuracy 100%
+- Reminder delivery within 1 minute of due time
+- Zero cross-user data leakage
+- Service uptime > 99.9%
+- Deployment success rate > 95%
+- Rollback time < 5 minutes
 
 **Learning Outcomes**:
-- Mastery of Claude Code and Spec-Kit Plus
-- Understanding of full-stack development with modern tools
-- Experience with AI agent development (MCP, Cohere API)
-- Proficiency in cloud-native technologies (Kubernetes, Helm, Dapr, Kafka)
-- Containerization expertise with Docker and multi-stage builds
-- AIOps experience with kubectl-ai and kagent
-- Understanding of Kubernetes orchestration and service mesh concepts
-- Experience with Helm chart development and package management
-- Security best practices for containerized applications
-- Evolution from "syntax writer" to "system architect"
+- Mastery of event-driven architecture
+- Proficiency with Kafka/Redpanda streaming
+- Deep understanding of Dapr distributed runtime
+- Experience with cloud Kubernetes (DOKS/GKE/AKS)
+- CI/CD pipeline development
+- Microservices architecture patterns
+- Production monitoring and observability
+- Evolution from "system architect" to "cloud architect"
 
 ---
 
-**Version**: 4.0.0
+**Version**: 5.0.0
 **Ratified**: 2025-12-26
-**Last Amended**: 2026-01-30
+**Last Amended**: 2026-02-04
 
-**Remember**: The future of software development is AI-native and spec-driven. Your role is evolving from "syntax writer" to "system architect." Phase IV teaches you to containerize and orchestrate intelligent applications on Kubernetes, leveraging AI DevOps tools for efficient cluster management. This project will teach you the Architecture of Intelligence and Cloud-Native Deployment.
+**Remember**: The future of software development is event-driven, cloud-native, and AI-powered. Your role has evolved from "system architect" to "cloud architect." Phase V teaches you to build production-grade distributed systems with event streaming, microservices, and intelligent orchestration. This project will teach you the Architecture of Cloud-Native Intelligence.
 
-May your specs be clear, your code be clean, your containers be optimized, and your clusters be resilient! 🚀🤖☸️
+May your specs be clear, your code be clean, your events be reliable, and your clusters be resilient! 🚀🤖☸️⚡

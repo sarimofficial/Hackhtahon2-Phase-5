@@ -1,0 +1,38 @@
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: task-state-store
+  namespace: todo
+spec:
+  type: state.postgresql
+  version: v1
+  metadata:
+  # PostgreSQL connection string (from secret)
+  - name: connectionString
+    secretKeyRef:
+      name: neon-credentials
+      key: connectionString
+
+  # Table configuration
+  - name: tableName
+    value: "dapr_state"
+
+  - name: metadataTableName
+    value: "dapr_metadata"
+
+  # Performance tuning
+  - name: timeout
+    value: "20"  # Query timeout in seconds
+
+  - name: cleanupIntervalInSeconds
+    value: "3600"  # Cleanup expired state every hour
+
+  # Connection pool settings
+  - name: maxConns
+    value: "10"
+
+  - name: connectionMaxIdleTime
+    value: "0"  # No idle timeout
+
+  - name: queryExecMode
+    value: "cache_statement"  # Use prepared statements

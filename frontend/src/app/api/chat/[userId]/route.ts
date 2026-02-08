@@ -54,7 +54,7 @@ export async function POST(
 
     // Forward request to FastAPI backend
     const backendResponse = await fetch(
-      `${BACKEND_URL}/api/${userId}/chat`,
+      `${BACKEND_URL}/api/chat/${userId}`,
       {
         method: 'POST',
         headers: {
@@ -78,7 +78,7 @@ export async function POST(
   } catch (error) {
     console.error('Chat API proxy error:', error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: `Frontend Proxy Error: ${error instanceof Error ? error.message : String(error)}`, backendUrl: BACKEND_URL },
       { status: 500 }
     );
   }
